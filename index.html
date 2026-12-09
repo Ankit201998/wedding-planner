@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6e0f26">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wedding">
+<title>Wedding Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* VOICE: a premium Indian wedding planner's own app — calm, rich, exact
+   IDEA: the invitation card in your pocket — maroon & gold foil hero, toran arch, then crisp working cards
+   PICTURE: hero with a gold mandala and countdown, the five events as coloured tickets
+   COLOUR and TYPE: maroon field, gold foil accent, each event its own colour (haldi yellow, mehendi green); Tiro Devanagari + Mukta
+   LAYOUT: phone column, sticky top bar, bottom tab bar, segmented pills, cards, slide-up sheets */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4eef0,#120a0c);--app:light-dark(#faf7f8,#170d10);--card:light-dark(#ffffff,#21141a);--ink:light-dark(#2b1118,#f7ecef);--mute:light-dark(#7a6168,#bfa7ae);--line:light-dark(#eee1e5,#33222a);
+--m:#6e0f26;--m2:light-dark(#6e0f26,#e0738b);--gold:#d9a441;--gold2:#f3d38a;--ok:light-dark(#2e7d4f,#7fd3a0);--bad:light-dark(#c0392b,#ff8f80);--chip:light-dark(#f7eef1,#2a1a20);
+--sh:0 1px 2px #2b11180d,0 6px 20px #2b111812}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+.app{max-width:560px;margin:auto;min-height:100vh;background:var(--app);padding-bottom:96px;position:relative}
+.disp{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+.bar-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--app) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.mono{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--m);color:var(--gold2);font:16px "Tiro Devanagari Hindi",serif;flex:none;box-shadow:inset 0 0 0 2px var(--gold)}
+.bar-top .t{flex:1;line-height:1.15}.bar-top .t b{display:block;font:18px "Tiro Devanagari Hindi",serif}.bar-top .t small{color:var(--mute);font-size:13px}
+.wrap{padding:16px}
+h2{font:30px/1.1 "Tiro Devanagari Hindi",serif;margin:6px 0 4px}h3{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+.hero{position:relative;margin:16px;border-radius:24px;padding:22px 20px 20px;color:#fff3e6;background:radial-gradient(120% 90% at 100% 0,#9d1f3d 0,#6e0f26 45%,#4a0918 100%);overflow:hidden;box-shadow:0 12px 30px #6e0f2640}
+.hero svg.md{position:absolute;right:-70px;top:-70px;width:250px;height:250px;opacity:.35}
+.hero .k{font-size:14px;letter-spacing:.02em;color:var(--gold2)}
+.hero .big{font:clamp(56px,16vw,76px)/1 "Tiro Devanagari Hindi",serif;background:linear-gradient(180deg,#fff1cf,#d9a441);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 2px}
+.hero .nm{font:22px "Tiro Devanagari Hindi",serif}.hero .dt{opacity:.85;font-size:15px}
+.hero .next{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:#ffffff1c;border:1px solid #f3d38a55;border-radius:99px;padding:6px 12px;font-size:14px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;scrollbar-width:none}
+.tk{flex:none;scroll-snap-align:start;width:132px;border-radius:18px;padding:12px;color:#fff;position:relative;box-shadow:var(--sh);text-align:start;border:0;font:inherit;cursor:pointer}
+.tk .d{font-size:13px;opacity:.9}.tk .n{font:20px/1.1 "Tiro Devanagari Hindi",serif;margin:2px 0 8px}.tk .p{font-size:13px;background:#ffffff2e;border-radius:99px;padding:1px 8px;display:inline-block}
+.tk::after{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;border-radius:50%;background:var(--app);transform:translateY(-50%)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px;border:1px solid var(--line)}
+.stat{display:flex;gap:12px;align-items:center}.stat .v{font-weight:700;font-size:18px;line-height:1.1;white-space:nowrap}.stat .l{font-size:13px;color:var(--mute);line-height:1.2}
+.ring{width:48px;height:48px;flex:none}.ring circle{fill:none;stroke-width:5}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring.ok .fg{stroke:var(--ok)}.ring.bad .fg{stroke:var(--bad)}
+.list{display:grid;gap:8px}
+.it{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--sh);min-height:60px}
+.it .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px}
+.it .tx{flex:1}.it .tt{font-weight:600;line-height:1.25}.it .ss{font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
+.it .rt{text-align:end;white-space:nowrap;font-weight:700}.it .rt small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--chip);color:var(--ink);white-space:nowrap;font-weight:500}
+.chip.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.chip.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.chip.au{background:color-mix(in srgb,var(--gold) 22%,transparent);color:light-dark(#7a5410,#f3d38a)}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none;position:sticky;top:59px;z-index:4;background:var(--app)}
+.seg a{flex:none;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+.seg a[aria-current]{background:var(--m);color:#fff}
+.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px;display:flex}.pbar i{display:block;height:100%;background:var(--gold)}.pbar i.ok{background:var(--ok)}.pbar i.m{background:var(--m2)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:6;padding:6px 4px 10px}
+.nav a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600;padding:4px 0;min-height:48px}
+.nav a svg{width:24px;height:24px}.nav a[aria-current]{color:var(--m2)}
+.nav a[aria-current] svg{filter:drop-shadow(0 2px 6px #6e0f2640)}
+.fab{position:fixed;bottom:84px;right:max(16px,calc(50% - 264px));width:58px;height:58px;border-radius:20px;border:0;background:linear-gradient(160deg,#8d1734,#5a0a1f);color:#fff;box-shadow:0 10px 24px #6e0f2655;z-index:6;display:grid;place-items:center;cursor:pointer}
+.fab svg{width:26px;height:26px}
+button,.btn{font:inherit;font-weight:600;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;justify-content:center}
+.btn svg,button svg{width:18px;height:18px}
+.pri{background:var(--m)!important;color:#fff!important;border-color:var(--m)!important}
+.ghost{background:transparent}.sm{min-height:36px;padding:5px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.empty{text-align:center;color:var(--mute);padding:26px 16px;border:1.5px dashed var(--line);border-radius:18px}
+.day{border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--sh);border:1px solid var(--line);margin-bottom:14px}
+.day .hd{padding:14px 16px;color:#fff;display:flex;justify-content:space-between;align-items:end}
+.day .hd b{font:24px/1 "Tiro Devanagari Hindi",serif;display:block}.day .hd small{opacity:.9}
+.day .ml{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;text-align:start;cursor:pointer;border-radius:0;min-height:54px}
+.day .ml .q{margin-left:auto;font-weight:700;font-size:18px}.day .nt{padding:0 16px 12px;font-size:14px;color:var(--mute)}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.money div{background:#ffffff14;border-radius:14px;padding:8px 10px}.money small{display:block;font-size:12px;opacity:.85}.money b{font-size:16px;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.kv .card small{color:var(--mute);font-size:13px;display:block}.kv .card b{font-size:20px;white-space:nowrap}
+.srch{width:100%;margin-top:4px}
+input,select,textarea{font:16px Mukta,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:90px}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-height:92vh;border-radius:24px 24px 0 0;background:var(--app);color:var(--ink);box-shadow:0 -10px 40px #0005}
+dialog::backdrop{background:#1a050b99;backdrop-filter:blur(2px)}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+.sheet{padding:10px 18px 20px;display:grid;gap:12px;max-height:92vh;overflow:auto}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 2px}
+.sheet h4{font:24px "Tiro Devanagari Hindi",serif;margin:0}
+.sheet label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--mute)}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills label{display:flex;align-items:center;gap:6px;background:var(--chip);border-radius:99px;padding:6px 12px;color:var(--ink);font-weight:500}
+.pills input{width:auto;min-height:0;accent-color:var(--m)}
+.acts{display:flex;gap:8px;position:sticky;bottom:-20px;background:var(--app);padding:10px 0 4px}.acts>*{flex:1}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--app);padding:10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:9;max-width:92vw}
+#toast button{min-height:32px;padding:2px 10px}
+.msg{margin:12px 16px 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 16%,transparent);font-size:14px}
+.items{width:100%;border-collapse:collapse;font-size:15px}.items td{padding:8px 4px;border-bottom:1px solid var(--line)}.items td.n{text-align:end;white-space:nowrap}.items tfoot td{font-weight:700;border:0}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.files a{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--chip);color:var(--ink);text-decoration:none;font-size:12px;padding:6px;position:relative}.files img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--m2);text-decoration:none;font-weight:600;min-height:44px}
+.vhead{margin:16px;border-radius:22px;padding:18px;color:#fff;background:linear-gradient(150deg,#7d1430,#4a0918)}
+.vhead .disp{font-size:28px}.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:var(--card)}.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.ck svg{width:16px;height:16px}
+.tag{font-size:12px;color:var(--mute)}
+.lock{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 80% at 80% 0,#9d1f3d,#6e0f26 45%,#3a0713);color:#fff3e6;display:grid;place-items:center;padding:24px;overflow:auto}
+.lock[hidden]{display:none}body.locked .app,body.locked .nav,body.locked .fab{display:none!important}
+.lk{width:min(380px,100%);display:grid;gap:14px;text-align:center}.lk .mono{width:72px;height:72px;font-size:26px;margin:auto}
+.lk h1{font:30px/1.1 "Tiro Devanagari Hindi",serif;margin:4px 0 0}.lk p{margin:0;opacity:.85;font-size:15px}
+.lk input{text-align:center;font-size:22px;letter-spacing:.4em;background:#ffffff14;border:1px solid #f3d38a66;color:#fff;border-radius:14px;min-height:54px}
+.lk input::placeholder{letter-spacing:normal;color:#ffffff88;font-size:16px}
+.lk label{display:grid;gap:4px;text-align:start;font-size:14px;color:#f3d38a}.lk label input{text-align:start;letter-spacing:normal;font-size:17px}
+.lk .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lk button{min-height:52px;font-size:17px}.lk .pri{background:linear-gradient(180deg,#f3d38a,#d9a441)!important;color:#3a0713!important;border:0!important}
+.lk .ghost{background:transparent;color:#f3d38a;border-color:#f3d38a55}.lk .err{color:#ffb4a8;min-height:20px;font-size:14px}
+.lk .note{font-size:13px;opacity:.8;text-align:start;background:#ffffff10;border-radius:12px;padding:10px 12px}
+.lk .opt{display:flex;flex-direction:row;gap:10px;align-items:center;text-align:start;font-size:15px;color:#fff3e6}.lk .opt input{width:20px;height:20px;min-height:0;accent-color:#d9a441}
+#print{display:none}
+@media print{body.printing>*:not(#print){display:none!important}body.printing{background:#fff;padding:0}body.printing #print{display:block}@page{size:A4;margin:0}}
+.pc{width:210mm;min-height:297mm;padding:22mm 20mm;background:#fffaf4;color:#3a1a1e;border:10mm solid #6e0f26;outline:1.2mm solid #d9a441;outline-offset:-14mm;text-align:center;font-family:"Tiro Devanagari Hindi",Georgia,serif;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pk{font-style:italic;color:#6e0f26;font-size:15pt;margin-top:6mm}.pn{font-size:34pt;color:#6e0f26;line-height:1.1}.pd{color:#8a6a40;font-size:12pt}.pl{width:50mm;height:.5mm;background:#d9a441;margin:6mm auto 8mm}
+.ps{margin-bottom:8mm}.ps h5{font:600 13pt Mukta,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6e0f26;margin:0 0 3mm}.pg{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 10mm;font-size:13pt}.pg span:nth-child(odd){text-align:right}.pg span:nth-child(even){text-align:left}
+.pf{font-style:italic;color:#8a6a40;margin-top:10mm}
+.files a.missing{opacity:.5}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:28px;overflow:clip;box-shadow:0 20px 60px #2b111826;min-height:calc(100vh - 40px)}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="bar-top"><div class="mono" id="mono">♥</div><div class="t"><b id="names">Wedding Planner</b><small id="cdTop"></small></div><button class="ghost sm" id="lockBtn" aria-label="Lock the planner" title="Lock"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button></header>
+ <div id="msg"></div>
+ <main id="view"><div class="wrap"><p class="sub">Loading your wedding planner…</p></div></main>
+</div>
+<button class="fab" id="fab" aria-label="Add"></button>
+<nav class="nav" id="nav"></nav>
+<div id="print"></div>
+<section id="lock" class="lock" hidden></section>
+<dialog id="dlg"><form class="sheet" id="frm"></form></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="fileIn" accept="image/*,application/pdf,text/csv,text/plain" multiple hidden>
+<input type="file" id="restoreIn" accept="application/json,.json" hidden>
+<script>
+{
+/* ================= constants ================= */
+const DAYS=[
+ {k:'d3',date:'',name:'Sweets making',hi:'मिठाई',c:'#9a5b13',note:'Dry sweets — gaja, khaja, laddu, bundia — made the day before Tilak.'},
+ {k:'d4',date:'',name:'Tilak',hi:'तिलक',c:'#c2361b',note:'Our side travels to the groom’s house. Book the vehicles.'},
+ {k:'d5',date:'',name:'Rest day',hi:'विश्राम',c:'#6d5a63',note:'Close family at home.'},
+ {k:'d6',date:'',name:'Haldi',hi:'हल्दी',c:'#c99406',note:'Family through the day, bigger gathering in the evening.'},
+ {k:'d7',date:'',name:'Mehendi',hi:'मेहंदी',c:'#3f7a2a',note:'Family through the day, bigger gathering in the evening.'},
+ {k:'d8',date:'',name:'Wedding',hi:'विवाह',c:'#6e0f26',note:'Baraat arrives; both sides for dinner.'}];
+const SERV={'Caterer':'#8a1c3a','Halwai / sweets':'#9a5b13','Tent & decor':'#5b3a8c','Light & sound / DJ':'#1f5f8b','Card printer':'#a33f6b','Vehicles':'#c2361b','Photographer':'#2c6e6a','Flowers':'#c2532a','Pandit & puja':'#b0770a','Mehendi artist':'#3f7a2a','Band / baja':'#7b4a1d','Other':'#6d5a63'};
+const I={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3M8 17h6"/></svg>',
+ shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 5.5 4h13L20 9"/><path d="M4 9c0 1.7 1.3 3 3 3s2.5-1.3 2.5-3c0 1.7 1.2 3 2.5 3s2.5-1.3 2.5-3c0 1.7 1.3 3 3 3s2.5-1.3 2.5-3"/><path d="M5.5 12v8h13v-8M10 20v-4h4v4"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.5 0 4.1 1.6 4.5 4.5"/></svg>',
+ wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5V18a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3M4 7.5A2.5 2.5 0 0 1 6.5 5H17v2.5"/><path d="M4 7.5h15a1 1 0 0 1 1 1V12h-4a2 2 0 0 0 0 4h4"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1-1.2 2 .8-.4 1.6c-4 .4-7.6-3.2-7.2-7.2l1.6-.4.8 2z"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
+ back:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>'};
+
+/* ================= helpers ================= */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:0};
+const inr=n=>(n<0?'−':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN');
+const inrS=n=>{const a=Math.abs(n),s=n<0?'−':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(a%1e7?2:0)+' Cr':a>=1e5?s+'₹'+(a/1e5).toFixed(a%1e5?2:0).replace(/\.?0+$/,'')+' L':inr(n)};
+const pd=s=>{if(!s)return null;const[a,b,c]=String(s).split('-').map(Number);return a?new Date(a,b-1,c):null};
+const fd=s=>{const d=pd(s);return d?d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:(wd0()&&d.getFullYear()===wd0().getFullYear()&&Math.abs(d-wd0())<4e9)?undefined:'numeric'}):''};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const dd=d=>Math.round((d-today())/864e5);
+const pct=(a,b)=>b>0?Math.max(0,Math.min(100,a/b*100)):0;
+const sum=(a,f)=>a.reduce((t,r)=>t+f(r),0);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const ring=(p,cls='')=>{const C=2*Math.PI*20;return `<svg class="ring ${cls}" viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}"/></svg>`};
+const initials=s=>String(s||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+/* ================= schemas (same keys as v1 so saved data keeps working) ================= */
+const S={
+ meals:{one:'meal',f:[{k:'day',l:'Day',t:'select',o:[]},{k:'meal',l:'Meal',t:'select',o:['Breakfast','Lunch','Evening snacks','Dinner','Sweets prep']},{k:'people',l:'People',t:'num'},{k:'cook',l:'Cook / caterer',t:'text'},{k:'menu',l:'What is served',t:'area'}]},
+ vehicles:{one:'vehicle',f:[{k:'type',l:'Vehicle',t:'text',ph:'Bolero, Scorpio, Innova, bus'},{k:'status',l:'Status',t:'select',o:['Asked','Booked','Confirmed','Cancelled']},{k:'seats',l:'Seats each',t:'num',h:1},{k:'qty',l:'How many',t:'num',h:1},{k:'rate',l:'Rate each (₹)',t:'money',h:1},{k:'advance',l:'Advance paid (₹)',t:'money',h:1},{k:'driver',l:'Owner / driver',t:'text'},{k:'phone',l:'Phone',t:'tel'},{k:'notes',l:'Notes',t:'area'}]},
+ menu:{one:'dish',f:[{k:'name',l:'Dish / counter',t:'text'},{k:'section',l:'Section',t:'select',o:['Counters & starters','Main course','Desserts','Extras']},{k:'status',l:'Status',t:'select',o:['Planned','Discussing','Confirmed','Dropped']},{k:'qty',l:'Quantity',t:'text',ph:'5000 pcs, 50 kg',h:1},{k:'cost',l:'Cost (₹)',t:'money',h:1},{k:'vendor',l:'Vendor / halwai',t:'text'},{k:'notes',l:'Notes',t:'area'}]},
+ sweets:{one:'sweet',f:[{k:'name',l:'Sweet',t:'text'},{k:'status',l:'Status',t:'select',o:['To make','Making','Ready','Packed']},{k:'total',l:'Total to make (kg)',t:'num'},{k:'tilak',l:'For Tilak (kg)',t:'num',h:1},{k:'serve',l:'Serve guests (kg)',t:'num',h:1},{k:'family',l:'Family after wedding (kg)',t:'num',h:1},{k:'groom',l:'To groom’s house (kg)',t:'num',h:1},{k:'maker',l:'Halwai',t:'text',h:1},{k:'cost',l:'Cost (₹)',t:'money',h:1}]},
+ printing:{one:'print job',f:[{k:'item',l:'Item',t:'text',ph:'Wedding card, envelope, box sticker'},{k:'status',l:'Status',t:'select',o:['Choosing design','Design ready','Proof checked','Printing','Delivered']},{k:'qty',l:'Quantity',t:'num',h:1},{k:'rate',l:'Rate per piece (₹)',t:'money',h:1},{k:'printer',l:'Printer / designer',t:'text',h:1},{k:'due',l:'Needed by',t:'date',h:1},{k:'notes',l:'Wording, names, spelling checks',t:'area'}]},
+ guests:{one:'guest',f:[{k:'name',l:'Name / family',t:'text'},{k:'group',l:'Group',t:'select',o:['Family','Relatives','Village / neighbours','Friends','Office / work','Others'],h:1},{k:'people',l:'People',t:'num',h:1},{k:'place',l:'Village / town',t:'text',h:1},{k:'phone',l:'Phone',t:'tel',h:1},{k:'events',l:'Invited to',t:'multi',o:['Tilak','Haldi','Mehendi','Wedding']},{k:'card',l:'Card',t:'select',o:['Not given','Ready to give','Given by hand','Sent on WhatsApp','Posted'],h:1},{k:'by',l:'Given by',t:'text',h:1},{k:'notes',l:'Notes',t:'area'}]},
+ vendors:{one:'vendor',f:[{k:'name',l:'Vendor / shop',t:'text'},{k:'service',l:'Service',t:'select',o:Object.keys(SERV)},{k:'status',l:'Status',t:'select',o:['Enquiry','Negotiating','Booked','Completed','Dropped'],h:1},{k:'contact',l:'Contact person',t:'text',h:1},{k:'phone',l:'Phone',t:'tel',h:1},{k:'place',l:'Area / town',t:'text',h:1},{k:'quoted',l:'They quoted (₹)',t:'money',h:1},{k:'final',l:'Final agreed (₹)',t:'money',h:1},{k:'days',l:'Needed on',t:'multi',o:DAYS.map(d=>d.name)},{k:'notes',l:'Terms & notes',t:'area'}]},
+ budget:{one:'expense',f:[{k:'item',l:'Expense',t:'text'},{k:'cat',l:'Category',t:'select',o:['Clothes & jewellery','Gifts & vidaai','Pandit & puja','Home & guests','Travel','Other']},{k:'est',l:'Estimated (₹)',t:'money',h:1},{k:'actual',l:'Final (₹)',t:'money',h:1},{k:'paid',l:'Paid (₹)',t:'money',h:1},{k:'due',l:'Due',t:'date',h:1},{k:'vendor',l:'Paid to',t:'text'},{k:'notes',l:'Notes',t:'area'}]},
+ funds:{one:'fund',f:[{k:'name',l:'From whom',t:'text',ph:'Own savings, friend, uncle'},{k:'kind',l:'Type',t:'select',o:['In hand','Borrowed','Gift / contribution','Promised (not received)']},{k:'amount',l:'Amount (₹)',t:'money',h:1},{k:'got',l:'Date received',t:'date',h:1},{k:'months',l:'Repay in (months)',t:'num',h:1},{k:'repayBy',l:'Or repay by',t:'date',h:1},{k:'repaid',l:'Repaid so far (₹)',t:'money',h:1},{k:'phone',l:'Phone',t:'tel',h:1},{k:'notes',l:'Notes',t:'area'}]},
+ tasks:{one:'task',f:[{k:'task',l:'Task',t:'text'},{k:'area',l:'Area',t:'select',o:['Cards','Guests','Tilak','Food','Sweets','Vendors','Money','Decor','Other'],h:1},{k:'due',l:'Due',t:'date',h:1},{k:'who',l:'Who',t:'text'},{k:'done',l:'Done',t:'check'},{k:'notes',l:'Notes',t:'area'}]},
+ designs:{one:'design',f:[{k:'status',l:'Status',t:'select',o:['Not started','Designing','Proof check','Ready','Shared']},{k:'designer',l:'Designer / studio',t:'text',h:1},{k:'cost',l:'Cost (₹)',t:'money',h:1},{k:'url',l:'Link (website or video)',t:'text',ph:'https://…'},{k:'notes',l:'Wording, changes asked, spelling checks',t:'area'}]},
+ settings:{one:'wedding details',f:[{k:'bride',l:'Bride',t:'text',h:1},{k:'groom',l:'Groom',t:'text',h:1},{k:'venue',l:'Wedding venue',t:'text'},{k:'host',l:'Invited by (family names)',t:'text'},{k:'wedding',l:'Wedding date',t:'date',h:1},{k:'tilak',l:'Tilak date',t:'date',h:1},{k:'haldi',l:'Haldi date',t:'date',h:1},{k:'mehendi',l:'Mehendi date',t:'date',h:1},{k:'tilakPeople',l:'People going for Tilak',t:'num'},{k:'distance',l:'Distance to groom’s house',t:'text'},{k:'spare',l:'Spare cards (%)',t:'num'},{k:'cap',l:'Overall budget limit (₹)',t:'money'}]},
+ /* sub-forms stored inside a vendor */
+ pay:{one:'payment',f:[{k:'a',l:'Amount (₹)',t:'money',h:1},{k:'d',l:'Date',t:'date',h:1},{k:'m',l:'Mode',t:'select',o:['Cash','UPI','Bank transfer','Cheque']},{k:'n',l:'Note',t:'text',ph:'Advance, 2nd instalment…'}]},
+ item:{one:'item',f:[{k:'n',l:'Item',t:'text',ph:'Chairs, plates, light jhalar'},{k:'q',l:'Quantity',t:'num',h:1},{k:'r',l:'Rate (₹)',t:'money',h:1},{k:'u',l:'Unit',t:'text',ph:'pcs, kg, plate',h:1}]},
+ paste:{one:'list',f:[{k:'txt',l:'Paste the vendor’s list — one item per line, e.g. “Chairs 200 @ 15”',t:'area'}]},
+ gpaste:{one:'guest list',f:[{k:'txt',l:'One family per line: name, village, phone, people — e.g. “Sharma ji, Patna, 98765 43210, 4”',t:'area'},{k:'group',l:'Group',t:'select',o:['Family','Relatives','Village / neighbours','Friends','Office / work','Others']},{k:'events',l:'Invited to',t:'multi',o:['Tilak','Haldi','Mehendi','Wedding']}]}
+};
+const COLL=['meals','vehicles','menu','sweets','printing','guests','vendors','budget','funds','tasks','settings','designs'];
+const FMT=[{k:'pdf',t:'PDF card',d:'Printable card — send it or take it to the printer',ic:'PDF',c:'#8a1c3a',acc:'application/pdf,image/*'},
+ {k:'jpeg',t:'JPEG e-card',d:'Image for WhatsApp chats and status',ic:'JPG',c:'#b0770a',acc:'image/*'},
+ {k:'video',t:'Video invitation',d:'Short invite with music for WhatsApp and Instagram',ic:'▶',c:'#5b3a8c',acc:'video/*'},
+ {k:'web',t:'Invitation website',d:'One link with every event, venue and map',ic:'www',c:'#1f5f8b',acc:'image/*,application/pdf'}];
+const DEF={tilakPeople:150,distance:'10–15 km',spare:10,cap:''};
+const DATA={};COLL.forEach(c=>DATA[c]=[]);
+let ready=false,deferredInstall=null,filt={q:'',g:'',sv:''},toastT;
+const cfg=()=>Object.assign({},DEF,DATA.settings.find(x=>x.id==='main')||{});
+const addD=(s,n)=>{const d=pd(s);if(!d)return '';d.setDate(d.getDate()+n);return iso(d)};
+const wd0=()=>pd(cfg().wedding);
+const couple=()=>{const c=cfg();return [c.bride,c.groom].filter(Boolean).join(' & ')||'Our wedding'};
+const longDate=s=>{const d=pd(s);return d?d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''};
+function refreshDays(){const c=cfg(),W=c.wedding,T=c.tilak||addD(W,-4);
+ const map={d3:addD(T,-1),d4:T,d5:addD(T,1),d6:c.haldi||addD(W,-2),d7:c.mehendi||addD(W,-1),d8:W};DAYS.forEach(d=>d.date=map[d.k]||'');
+ S.meals.f[0].o=DAYS.map(d=>[d.k,d.name+(d.date?' · '+fd(d.date):'')]);}
+
+/* ================= derived ================= */
+const vPaid=v=>sum(v.payments||[],p=>num(p.a));
+const vDeal=v=>num(v.final)||num(v.quoted);
+const vItems=v=>sum(v.items||[],i=>num(i.q)*num(i.r));
+const fundDue=r=>{if(r.kind!=='Borrowed')return null;if(r.repayBy)return pd(r.repayBy);const g=pd(r.got),m=num(r.months);if(!g||!m)return null;const d=new Date(g);d.setMonth(d.getMonth()+m);return d};
+const owe=r=>r.kind==='Borrowed'?Math.max(0,num(r.amount)-num(r.repaid)):0;
+const seats=()=>sum(DATA.vehicles.filter(v=>v.status!=='Cancelled'),v=>num(v.seats)*(num(v.qty)||1));
+const given=g=>/Given|Sent|Posted/.test(g.card||'');
+function money(){
+ const F=DATA.funds,V=DATA.vendors.filter(v=>v.status!=='Dropped'),B=DATA.budget,Vh=DATA.vehicles.filter(v=>v.status!=='Cancelled');
+ const k=t=>sum(F.filter(r=>r.kind===t),r=>num(r.amount));
+ const inHand=k('In hand'),borrowed=k('Borrowed'),gifts=k('Gift / contribution'),promised=k('Promised (not received)');
+ const lines=[['Vendors',sum(V,vDeal),sum(V,vPaid)],['Tilak cars',sum(Vh,v=>num(v.rate)*(num(v.qty)||1)),sum(Vh,v=>num(v.advance))],['Other expenses',sum(B,r=>num(r.actual)||num(r.est)),sum(B,r=>num(r.paid))],['Card designs',sum(DATA.designs,d=>num(d.cost)),0]];
+ const plan=sum(lines,l=>l[1]),paid=sum(lines,l=>l[2]),repaid=sum(F.filter(r=>r.kind==='Borrowed'),r=>num(r.repaid));
+ const funds=inHand+borrowed+gifts;
+ return {inHand,borrowed,gifts,promised,funds,plan,paid,repaid,toRepay:sum(F,owe),lines,cash:funds-paid-repaid,gap:funds+promised-plan};
+}
+
+/* ================= UI pieces ================= */
+const item=({t,s='',r='',rs='',chips='',av='',avc='#6e0f26',act=''})=>`<button class="it" ${act}>${av?`<span class="av" style="background:${avc}">${esc(av)}</span>`:''}<span class="tx"><div class="tt">${esc(t)}</div>${s?`<div class="ss">${s}</div>`:''}${chips?`<div class="chips">${chips}</div>`:''}</span>${r?`<span class="rt">${r}${rs?`<small>${rs}</small>`:''}</span>`:''}</button>`;
+const chip=(t,c='')=>t?`<span class="chip ${c}">${esc(t)}</span>`:'';
+const stChip=v=>chip(v,/Confirmed|Delivered|Given|Sent|Ready|Packed|Booked|Posted|Completed|In hand|Gift/.test(v||'')?'ok':/Cancelled|Dropped|Not given/.test(v||'')?'bad':'au');
+const stat=(p,v,l,cls)=>`<div class="card stat">${ring(p,cls)}<div><div class="v">${v}</div><div class="l">${l}</div></div></div>`;
+const empty=t=>`<div class="empty">${esc(t)}</div>`;
+const segs=(tab,list,cur)=>`<nav class="seg">${list.map(([k,l])=>`<a href="#${tab}${k?'-'+k:''}" ${k===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+
+/* ================= screens ================= */
+const V={};
+V.home=()=>{
+ const m=money(),c=cfg(),G=DATA.guests,T=DATA.tasks,st=seats();
+ const wd=wd0()?dd(wd0()):NaN;const nxt=DAYS.find(d=>d.date&&dd(pd(d.date))>=0);
+ const tasks=T.filter(t=>!t.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).slice(0,4);
+ const peak=k=>Math.max(0,...DATA.meals.filter(x=>x.day===k).map(x=>num(x.people)));
+ const petals=Array.from({length:16},(_,i)=>`<ellipse cx="125" cy="55" rx="14" ry="44" transform="rotate(${i*22.5} 125 125)"/>`).join('');
+ return `<section class="hero"><svg class="md" viewBox="0 0 250 250" fill="none" stroke="#f3d38a" stroke-width="1.2">${petals}<circle cx="125" cy="125" r="30"/><circle cx="125" cy="125" r="100"/><circle cx="125" cy="125" r="118" stroke-dasharray="2 6"/></svg>
+  <div class="k">${isNaN(wd)?'Set the wedding date':wd>0?'Days to the wedding':wd===0?'The big day':'Married'}</div><div class="big">${isNaN(wd)?'♥':wd>0?wd:wd===0?'Today':'♥'}</div>
+  <div class="nm">${esc(couple())}</div><div class="dt">${esc(longDate(cfg().wedding))}</div>
+  ${nxt?`<div class="next">Next: <b>${esc(nxt.name)}</b> · ${esc(fd(nxt.date))}</div>`:''}
+  <div class="money"><div><small>Available</small><b>${inrS(m.funds)}</b></div><div><small>Planned spend</small><b>${inrS(m.plan)}</b></div><div><small>${m.gap>=0?'Surplus':'Short by'}</small><b>${inrS(Math.abs(m.gap))}</b></div></div></section>
+ <div class="strip">${DAYS.map(d=>`<a class="tk" href="#plan" style="background:linear-gradient(160deg,${d.c},color-mix(in srgb,${d.c} 70%,#000));text-decoration:none"><div class="d">${esc(pd(d.date).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}))}</div><div class="n">${esc(d.name)}</div><span class="p">${peak(d.k)?peak(d.k)+' people':'Plan meals'}</span></a>`).join('')}</div>
+ <div class="wrap"><div class="g2">
+  ${stat(pct(st,c.tilakPeople),`${st}/${c.tilakPeople}`,'Tilak seats',st>=c.tilakPeople?'ok':'')}
+  ${stat(pct(G.filter(given).length,G.length),`${G.filter(given).length}/${G.length}`,'Cards given','ok')}
+  ${stat(pct(m.paid,m.plan),inrS(m.paid),'Paid of '+inrS(m.plan),'')}
+  ${stat(pct(m.repaid,m.borrowed),inrS(m.toRepay),'Still to repay',m.toRepay?'bad':'ok')}
+ </div>
+ <h3>Up next <a class="btn ghost sm" href="#plan-tasks">All tasks</a></h3>
+ <div class="list">${tasks.length?tasks.map(taskRow).join(''):empty('Nothing pending — enjoy the moment.')}</div>
+ <h3>Quick links</h3>
+ <div class="g2">${[['#plan-menu','Wedding menu',DATA.menu.length+' dishes'],['#vendors','Vendors',DATA.vendors.length+' added'],['#plan-tilak','Tilak cars',st+' seats'],['#guests-cards','Cards',G.length+' families'],['#plan-sweets','Sweets',DATA.sweets.length+' kinds'],['#money','Money',inrS(m.funds)+' in']].map(([h,t,s])=>`<a class="card" href="${h}" style="text-decoration:none;color:inherit"><b>${t}</b><div class="tag">${esc(s)}</div></a>`).join('')}</div>
+ <h3>Sync &amp; backup</h3><div class="card"><div class="tag" style="margin-bottom:10px">Everything is saved on this device only, locked with your PIN. To move it to your other phone or computer: <b>Send backup</b> here, then <b>Import</b> it there. Importing merges — the newest edit of each item wins, nothing is lost.</div><div class="row"><button class="pri" data-x="share-backup">${I.wa} Send backup</button><button data-x="backup">${I.dl} Save file</button><button data-x="restore">${I.up} Import</button></div><div class="row" style="margin-top:8px"><button data-ed="settings" data-id="main">Wedding details</button><button data-x="pin">Change PIN</button></div>${deferredInstall?`<div class="row" style="margin-top:8px"><button data-x="install">${I.plus} Install as app</button></div>`:(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone?'<div class="tag" style="margin-top:10px">On iPhone: tap Share → <b>Add to Home Screen</b> to install.</div>':'')}</div></div>`;
+};
+const taskRow=t=>{const late=t.due&&!t.done&&dd(pd(t.due))<0;return `<div class="it" style="cursor:default"><button class="ck ${t.done?'on':''}" data-tog="${esc(t.id)}" aria-label="Mark done" style="min-height:26px;padding:0">${t.done?I.check:''}</button><span class="tx" data-ed="tasks" data-id="${esc(t.id)}" style="cursor:pointer"><div class="tt" style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.task)}</div><div class="chips">${chip(t.area)}${t.due?chip(fd(t.due),late?'bad':''):''}${t.who?chip(t.who):''}</div></span></div>`};
+
+V.plan=seg=>{seg=seg||'days';const head=segs('plan',[['days','Days & meals'],['menu','Menu'],['tilak','Tilak cars'],['sweets','Sweets'],['tasks','Tasks']],seg);return head+`<div class="wrap">${P[seg]()}</div>`};
+const P={};
+P.days=()=>`<h2>Five days</h2><p class="sub">Tap a meal to change the headcount.</p>`+DAYS.map(d=>{const ms=DATA.meals.filter(x=>x.day===d.k).sort((a,b)=>S.meals.f[1].o.indexOf(a.meal)-S.meals.f[1].o.indexOf(b.meal));const tot=sum(ms,x=>num(x.people));
+ return `<div class="day"><div class="hd" style="background:linear-gradient(150deg,${d.c},color-mix(in srgb,${d.c} 70%,#000))"><div><small>${esc(pd(d.date).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))}</small><b>${esc(d.name)} <span style="opacity:.8">${esc(d.hi)}</span></b></div><small>${tot?tot+' plates':''}</small></div>
+ ${ms.map(x=>`<button class="ml" data-ed="meals" data-id="${esc(x.id)}"><span><b>${esc(x.meal)}</b>${x.menu||x.cook?`<div class="tag">${esc([x.menu,x.cook].filter(Boolean).join(' · '))}</div>`:''}</span><span class="q">${esc(x.people||'—')}</span></button>`).join('')}
+ <button class="ml" data-add="meals" data-pre='${esc(JSON.stringify({day:d.k}))}' style="color:var(--m2);font-weight:600">+ Add meal</button><div class="nt">${esc(d.note)}</div></div>`}).join('');
+P.menu=()=>{const secs=S.menu.f[1].o,live=DATA.menu.filter(m=>m.status!=='Dropped');
+ const txt=menuText();
+ return `<h2>Wedding menu</h2><p class="sub">${esc(fd(cfg().wedding))} · ${live.length} dishes${sum(live,m=>num(m.cost))?' · '+inr(sum(live,m=>num(m.cost))):''}</p>
+ <div class="row"><button class="pri" data-x="menu-pdf">${I.dl} Menu card (PDF)</button><button data-x="menu-csv">${I.dl} Excel (CSV)</button></div>
+ <div class="row" style="margin-top:8px"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${I.wa} Share on WhatsApp</a><button data-x="menu-copy">${I.copy} Copy text</button></div>
+ ${secs.map(s=>{const R=DATA.menu.filter(m=>m.section===s);return `<h3>${esc(s)} <span class="tag">${R.length}</span></h3><div class="list">${R.length?R.map(m=>item({t:m.name,s:esc([m.qty,m.vendor].filter(Boolean).join(' · ')),chips:stChip(m.status)+(m.notes?chip(m.notes):''),r:m.cost?inr(num(m.cost)):'',act:`data-ed="menu" data-id="${esc(m.id)}"`})).join(''):empty('No dishes here yet')}<button class="ghost" data-add="menu" data-pre='${esc(JSON.stringify({section:s,status:'Planned'}))}'>+ Add to ${esc(s.toLowerCase())}</button></div>`}).join('')}`};
+P.tilak=()=>{const c=cfg(),st=seats(),A=DATA.vehicles.filter(v=>v.status!=='Cancelled'),cost=sum(A,v=>num(v.rate)*(num(v.qty)||1)),adv=sum(DATA.vehicles,v=>num(v.advance));
+ return `<h2>Tilak cars${DAYS[1].date?' · '+esc(fd(DAYS[1].date)):''}</h2><p class="sub">${esc(c.tilakPeople)} people to the groom’s house, ${esc(c.distance)} away. <a href="#" data-ed="settings" data-id="main" style="color:var(--m2)">Change</a></p>
+ <div class="g2">${stat(pct(st,c.tilakPeople),`${st}/${c.tilakPeople}`,st>=c.tilakPeople?'Everyone seated':(c.tilakPeople-st)+' seats short',st>=c.tilakPeople?'ok':'bad')}${stat(pct(adv,cost),inrS(cost),inrS(adv)+' advance paid','ok')}</div>
+ <h3>Vehicles</h3><div class="list">${DATA.vehicles.length?DATA.vehicles.map(v=>item({t:`${v.type||'Vehicle'} × ${num(v.qty)||1}`,s:esc([v.driver,v.phone].filter(Boolean).join(' · ')),chips:stChip(v.status)+chip((num(v.seats)*(num(v.qty)||1))+' seats'),r:v.rate?inr(num(v.rate)*(num(v.qty)||1)):'',rs:v.advance?inr(num(v.advance))+' paid':'',av:String(num(v.qty)||1),avc:'#c2361b',act:`data-ed="vehicles" data-id="${esc(v.id)}"`})).join(''):empty('Add the cars, jeeps or bus you’re booking.')}</div>`};
+P.sweets=()=>{const R=DATA.sweets,s=k=>sum(R,r=>num(r[k])),T=s('total');const parts=[['Tilak','tilak','#c2361b'],['Serve guests','serve','#c99406'],['Family','family','#3f7a2a'],['Groom’s house','groom','#6e0f26']];const left=T-sum(parts,p=>s(p[1]));
+ return `<h2>Sweets</h2><p class="sub">Made on 3 May. Some go with Tilak, some are served Haldi to wedding, the rest go to family and the groom’s house.</p>
+ <div class="card"><div style="display:flex;justify-content:space-between"><b>${T} kg planned</b><span class="tag">${left>=0?left+' kg unassigned':'<span style="color:var(--bad)">'+(-left)+' kg over</span>'}</span></div><div class="pbar">${parts.map(([,k,c])=>`<i style="width:${pct(s(k),T)}%;background:${c}"></i>`).join('')}</div><div class="chips" style="margin-top:10px">${parts.map(([l,k,c])=>`<span class="chip"><span style="color:${c}">●</span> ${esc(l)} ${s(k)} kg</span>`).join('')}</div></div>
+ <h3>Sweet list</h3><div class="list">${R.length?R.map(r=>{const l=num(r.total)-num(r.tilak)-num(r.serve)-num(r.family)-num(r.groom);return item({t:r.name,s:esc(r.maker||''),chips:stChip(r.status)+(num(r.total)?chip(`T ${num(r.tilak)} · S ${num(r.serve)} · F ${num(r.family)} · G ${num(r.groom)}`):chip('Set kg')),r:num(r.total)?num(r.total)+' kg':'—',rs:l<0?'over by '+(-l):l?l+' left':'',av:initials(r.name),avc:'#9a5b13',act:`data-ed="sweets" data-id="${esc(r.id)}"`})}).join(''):empty('Add gaja, khaja, laddu, bundia…')}</div>`};
+P.tasks=()=>{const T=DATA.tasks.slice().sort((a,b)=>(!!a.done-!!b.done)||((a.due||'9')<(b.due||'9')?-1:1));const by={};T.forEach(t=>{const k=t.done?'Done':t.due?pd(t.due).toLocaleDateString('en-IN',{month:'long',year:'numeric'}):'No date';(by[k]=by[k]||[]).push(t)});
+ return `<h2>Tasks</h2><p class="sub">${T.filter(t=>t.done).length} of ${T.length} done</p>`+(T.length?Object.entries(by).map(([k,a])=>`<h3>${esc(k)}</h3><div class="list">${a.map(taskRow).join('')}</div>`).join(''):empty('No tasks yet'))};
+
+V.vendors=()=>{const all=DATA.vendors,V2=all.filter(v=>!filt.sv||v.service===filt.sv);const live=all.filter(v=>v.status!=='Dropped');
+ const q=sum(live,v=>num(v.quoted)),f=sum(live,vDeal),p=sum(live,vPaid);
+ return `<div class="wrap"><h2>Vendors</h2><p class="sub">Quotes, final deals and every payment in one place.</p>
+ <div class="kv"><div class="card"><small>Quoted</small><b>${inrS(q)}</b></div><div class="card"><small>Final agreed</small><b>${inrS(f)}</b></div><div class="card"><small>Paid</small><b style="color:var(--ok)">${inrS(p)}</b></div><div class="card"><small>Balance to pay</small><b style="color:var(--m2)">${inrS(f-p)}</b></div></div>
+ ${q&&f<q?`<p class="sub" style="margin-top:10px">You’ve saved ${inr(q-f)} by negotiating.</p>`:''}
+ <div class="chips" style="margin:14px 0 4px"><button class="sm ${!filt.sv?'pri':''}" data-sv="">All</button>${Object.keys(SERV).filter(k=>all.some(v=>v.service===k)).map(k=>`<button class="sm ${filt.sv===k?'pri':''}" data-sv="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+ <div class="list" style="margin-top:10px">${V2.length?V2.map(v=>{const d=vDeal(v),pp=vPaid(v);return `<a class="it" href="#v-${esc(v.id)}" style="text-decoration:none;display:block"><div style="display:flex;gap:12px;align-items:center"><span class="av" style="background:${SERV[v.service]||'#6d5a63'}">${esc(initials(v.name))}</span><span class="tx"><div class="tt">${esc(v.name)}</div><div class="ss">${esc(v.service||'')}${v.contact?' · '+esc(v.contact):''}</div></span><span class="rt">${d?inr(d):'—'}<small>${d?(d-pp>0?inr(d-pp)+' due':'Fully paid'):'No quote yet'}</small></span></div><div class="pbar"><i class="ok" style="width:${pct(pp,d)}%"></i></div><div class="chips">${stChip(v.status)}${num(v.quoted)&&num(v.final)&&num(v.final)!==num(v.quoted)?chip('Quoted '+inr(num(v.quoted))):''}${(v.items||[]).length?chip((v.items||[]).length+' items'):''}${(v.files||[]).length?chip((v.files||[]).length+' files'):''}</div></a>`}).join(''):empty('Add your caterer, tent wala, halwai, DJ, printer…')}</div></div>`};
+
+V.vendor=id=>{const v=DATA.vendors.find(x=>x.id===id);if(!v)return `<div class="wrap"><a class="back" href="#vendors">${I.back} Vendors</a>${empty(ready?'This vendor was removed.':'Loading…')}</div>`;
+ const d=vDeal(v),p=vPaid(v),it=v.items||[],pays=(v.payments||[]).map((x,i)=>({...x,i})).sort((a,b)=>(b.d||'')<(a.d||'')?-1:1),files=v.files||[];
+ return `<div class="wrap" style="padding-bottom:0"><a class="back" href="#vendors">${I.back} Vendors</a></div>
+ <section class="vhead" style="background:linear-gradient(150deg,${SERV[v.service]||'#6e0f26'},#2b0a12)"><div class="tag" style="color:#f3d38a">${esc(v.service||'Vendor')}</div><div class="disp">${esc(v.name)}</div><div style="opacity:.85;font-size:14px">${esc([v.contact,v.place].filter(Boolean).join(' · '))}</div>
+ <div class="money"><div><small>Quoted</small><b>${num(v.quoted)?inrS(num(v.quoted)):'—'}</b></div><div><small>Final</small><b>${num(v.final)?inrS(num(v.final)):'—'}</b></div><div><small>Paid</small><b>${inrS(p)}</b></div></div>
+ <div class="pbar" style="background:#ffffff26"><i style="width:${pct(p,d)}%;background:#f3d38a"></i></div><div style="font-size:14px;margin-top:6px">${d?(d-p>0?inr(d-p)+' still to pay':'Fully paid'):'Add the quote to track balance'}</div></section>
+ <div class="wrap" style="padding-top:0"><div class="row">${v.phone?`<a class="btn" href="tel:${esc(String(v.phone).replace(/[^\d+]/g,''))}">${I.phone} ${esc(v.phone)}</a>`:''}<button data-ed="vendors" data-id="${esc(v.id)}">Edit details</button></div>
+ <div class="chips">${stChip(v.status)}${(v.days||[]).map(x=>chip(x)).join('')}</div>${v.notes?`<p class="sub" style="margin-top:10px;white-space:pre-line">${esc(v.notes)}</p>`:''}
+ <h3>Payments <button class="sm pri" data-sub="pay" data-v="${esc(v.id)}">+ Payment</button></h3>
+ <div class="list">${pays.length?pays.map(x=>item({t:inr(num(x.a)),s:esc([fd(x.d),x.m,x.n].filter(Boolean).join(' · ')),av:'₹',avc:'#2e7d4f',act:`data-sub="pay" data-v="${esc(v.id)}" data-i="${x.i}"`})).join(''):empty('No payments recorded yet')}</div>
+ <h3>Their list <span class="row" style="flex:none"><button class="sm" data-sub="paste" data-v="${esc(v.id)}">Paste list</button><button class="sm pri" data-sub="item" data-v="${esc(v.id)}">+ Item</button></span></h3>
+ ${it.length?`<div class="card" style="padding:6px 12px"><table class="items"><tbody>${it.map((x,i)=>`<tr data-sub="item" data-v="${esc(v.id)}" data-i="${i}" style="cursor:pointer"><td>${esc(x.n)}</td><td class="n">${x.q?esc(x.q)+' '+esc(x.u||''):''}</td><td class="n">${x.r?'@ '+inr(num(x.r)):''}</td><td class="n">${x.q&&x.r?inr(num(x.q)*num(x.r)):''}</td></tr>`).join('')}</tbody>${vItems(v)?`<tfoot><tr><td>Total</td><td></td><td></td><td class="n">${inr(vItems(v))}</td></tr></tfoot>`:''}</table></div><div class="row" style="margin-top:8px"><button data-x="items-csv" data-v="${esc(v.id)}">${I.dl} Download list</button><button data-x="items-copy" data-v="${esc(v.id)}">${I.copy} Copy</button></div>`:empty('Add what they’re supplying — chairs, lights, plates — or paste their list.')}
+ <h3>Quotations & photos <button class="sm pri" data-x="upload" data-v="${esc(v.id)}">${I.up} Add</button></h3>
+ ${files.length?`<div class="files">${files.map((f,i)=>`<a data-fid="${esc(f.id)}" href="#" target="_blank" rel="noopener" download="${esc(f.name)}">${/^image/.test(f.type||'')?`<img data-fid="${esc(f.id)}" alt="${esc(f.name)}">`:`<b>${esc((f.name||'file').split('.').pop().toUpperCase())}</b><br>${esc(f.name)}`}<button class="sm" data-delfile="${i}" data-v="${esc(v.id)}" style="position:absolute;right:4px;bottom:4px;min-height:28px;padding:0 8px">×</button></a>`).join('')}</div>`:empty('Add a photo of their quotation or bill — it stays on this device.')}
+ </div>`};
+
+V.design=k=>{const f=FMT.find(x=>x.k===k);if(!f)return '';const d=DATA.designs.find(x=>x.id===k)||{id:k};const files=d.files||[];const url=/^https:\/\//.test(d.url||'')?d.url:'';const c=cfg();
+ const share=`${couple()} — wedding invitation${c.wedding?' · '+fd(c.wedding):''}`;
+ return `<div class="wrap" style="padding-bottom:0"><a class="back" href="#guests-cards">${I.back} Cards</a></div>
+ <section class="vhead" style="background:linear-gradient(150deg,${f.c},#2b0a12)"><div class="tag" style="color:#f3d38a">Invitation</div><div class="disp">${f.t}</div><div style="opacity:.85;font-size:14px">${esc(f.d)}</div>
+ <div class="chips" style="margin-top:10px">${stChip(d.status||'Not started')}${d.designer?chip(d.designer):''}${num(d.cost)?chip(inr(num(d.cost))):''}</div></section>
+ <div class="wrap" style="padding-top:0"><div class="row"><button data-ed="designs" data-id="${k}">Edit status &amp; details</button></div>
+ ${k==='jpeg'||k==='pdf'?`<h3>Make it here</h3><div class="card"><div class="tag" style="margin-bottom:10px">Creates a maroon-and-gold card from your wedding details (names, events and dates${c.venue?', venue':''}${c.host?', family':''}). ${c.venue&&c.host?'':'Add the venue and family names in <a href="#" data-ed="settings" data-id="main" style="color:var(--m2)">Wedding details</a> first for a complete card.'}</div><div class="row">${k==='jpeg'?`<button class="pri" data-x="ecard-jpg">${I.dl} Make JPEG e-card</button>`:`<button class="pri" data-x="ecard-pdf">${I.dl} Make PDF card</button>`}</div></div>`:''}
+ ${k==='web'||k==='video'?`<h3>Link</h3>${url?`<div class="card"><div style="word-break:break-all;margin-bottom:10px">${esc(url)}</div><div class="row"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open</a><a class="btn" href="https://wa.me/?text=${encodeURIComponent(share+'\n'+url)}" target="_blank" rel="noopener">${I.wa} WhatsApp</a><button data-x="copylink" data-k="${k}">${I.copy} Copy</button></div></div>`:empty(k==='web'?'Paste the invitation website link in “Edit status & details”.':'Paste a YouTube/Drive link, or add the video file below.')}`:''}
+ <h3>Files <button class="sm pri" data-x="dupload" data-k="${k}">${I.up} Add</button></h3>
+ ${files.length?`<div class="list">${files.map((x,i)=>`<div class="it" style="cursor:default">${/^image/.test(x.type||'')?`<img data-fid="${esc(x.id)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none;background:var(--chip)">`:`<span class="av" style="background:${f.c}">${/video/.test(x.type||'')?'▶':esc((x.name||'').split('.').pop().toUpperCase().slice(0,3))}</span>`}<span class="tx"><div class="tt" style="word-break:break-all">${esc(x.name)}</div><div class="ss">${esc(x.type||'file')}</div></span><span class="row" style="flex:none;flex-direction:column;gap:6px"><button class="sm pri" data-dshare="${i}" data-k="${k}">Share</button><button class="sm" data-dsave="${i}" data-k="${k}">Save</button><button class="sm" data-ddel="${i}" data-k="${k}">Remove</button></span></div>`).join('')}</div>`:empty('Add the final file from your designer — it’s stored locked on this device.')}
+ ${d.notes?`<h3>Notes</h3><p class="sub" style="white-space:pre-line">${esc(d.notes)}</p>`:''}</div>`};
+V.guests=seg=>{seg=seg||'list';return segs('guests',[['','Guest list'],['cards','Cards']],seg==='list'?'':seg)+`<div class="wrap">${seg==='cards'?cardsView():guestView()}</div>`};
+function guestRows(){const q=filt.q.toLowerCase();return DATA.guests.filter(g=>(!q||[g.name,g.place,g.phone,g.notes,g.by].join(' ').toLowerCase().includes(q))&&(!filt.g||g.group===filt.g)).sort((a,b)=>(a.name||'').localeCompare(b.name||''))}
+const guestList=()=>{const R=guestRows();return R.length?R.map(g=>item({t:g.name,s:esc([g.place,g.phone].filter(Boolean).join(' · ')),chips:(g.events||[]).map(e=>chip(e)).join('')+stChip(g.card||'Not given'),r:String(num(g.people)||''),rs:num(g.people)?'people':'',av:initials(g.name),avc:'#8a1c3a',act:`data-ed="guests" data-id="${esc(g.id)}"`})).join(''):empty(DATA.guests.length?'No match':'Start with close family, then relatives and village.')};
+function guestView(){const G=DATA.guests,P=sum(G,g=>num(g.people)),ev=e=>sum(G.filter(g=>(g.events||[]).includes(e)),g=>num(g.people));
+ return `<h2>Guests</h2><p class="sub">${G.length} families · ${P} people</p><div class="kv">${['Tilak','Haldi','Mehendi','Wedding'].map(e=>`<div class="card"><small>${e}</small><b>${ev(e)}</b></div>`).join('')}</div>
+ <div class="row" style="margin-top:12px"><button data-x="guests-paste">Paste a list</button><button data-x="guests-csv">${I.dl} Export</button></div>
+ <input class="srch" id="q" type="search" placeholder="Search name, village, phone" value="${esc(filt.q)}" style="margin-top:14px">
+ <div class="chips" style="margin:10px 0"><button class="sm ${!filt.g?'pri':''}" data-g="">All</button>${S.guests.f[1].o.map(o=>`<button class="sm ${filt.g===o?'pri':''}" data-g="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+ <div class="list" id="glist">${guestList()}</div>`}
+function cardsView(){const c=cfg(),G=DATA.guests,need=Math.ceil(G.length*(1+num(c.spare)/100)),ord=sum(DATA.printing.filter(p=>/card/i.test(p.item||'')),p=>num(p.qty)),gv=G.filter(given),pend=G.filter(g=>!given(g));const by={};gv.forEach(g=>{const k=g.by||'Not noted';by[k]=(by[k]||0)+1});
+ return `<h2 class="disp">शादी कार्ड</h2><p class="sub">Design → proof → print → give out. One per family plus ${esc(c.spare)}% spare.</p>
+ <h3>Invitation designs</h3><div class="g2">${FMT.map(f=>{const d=DATA.designs.find(x=>x.id===f.k)||{};const n=(d.files||[]).length;return `<a class="card" href="#d-${f.k}" style="text-decoration:none;color:inherit;display:grid;gap:6px"><span class="av" style="background:${f.c};width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px">${f.ic}</span><b>${f.t}</b><div class="chips" style="margin:0">${stChip(d.status||'Not started')}${n?chip(n+' file'+(n>1?'s':'')):''}${d.url?chip('Link'):''}</div></a>`}).join('')}</div>
+ <div class="g2">${stat(pct(ord,need),`${ord}/${need}`,'Cards ordered',ord>=need?'ok':'')}${stat(pct(gv.length,G.length),`${gv.length}/${G.length}`,'Given out','ok')}</div>
+ <h3>Design & printing</h3><div class="list">${DATA.printing.length?DATA.printing.map(p=>item({t:p.item,s:esc([p.printer,p.due?'by '+fd(p.due):''].filter(Boolean).join(' · ')),chips:stChip(p.status),r:p.qty?esc(p.qty)+' pcs':'',rs:p.rate?inr(num(p.rate)*num(p.qty)):'',av:'✎',avc:'#a33f6b',act:`data-ed="printing" data-id="${esc(p.id)}"`})).join(''):empty('Add the wedding card print job — wording, printer, quantity.')}</div>
+ <h3>Still to give · ${pend.length}</h3><div class="list">${pend.slice(0,60).map(g=>`<div class="it" style="cursor:default"><span class="tx" data-ed="guests" data-id="${esc(g.id)}" style="cursor:pointer"><div class="tt">${esc(g.name)}</div><div class="ss">${esc([g.place,g.phone].filter(Boolean).join(' · '))}</div><div class="chips">${stChip(g.card||'Not given')}</div></span><span class="row" style="flex:none;flex-direction:column;gap:6px"><button class="sm pri" data-give="${esc(g.id)}" data-how="Given by hand">Given</button><button class="sm" data-give="${esc(g.id)}" data-how="Sent on WhatsApp">WhatsApp</button></span></div>`).join('')||empty('Every family has a card.')}</div>
+ ${Object.keys(by).length?`<h3>Given by</h3><div class="list">${Object.entries(by).map(([k,n])=>`<div class="card" style="padding:10px 14px"><div style="display:flex;justify-content:space-between"><b>${esc(k)}</b><span>${n}</span></div><div class="pbar"><i class="ok" style="width:${pct(n,gv.length)}%"></i></div></div>`).join('')}</div>`:''}`}
+
+V.money=seg=>{seg=seg||'funds';const m=money(),c=cfg();
+ return segs('money',[['','Funds & loans'],['spend','Spending']],seg==='funds'?'':seg)+`<section class="hero" style="margin-top:12px"><div class="k">Money available</div><div class="big" style="font-size:52px">${inrS(m.funds)}</div><div class="dt">In hand ${inrS(m.inHand)} · Borrowed ${inrS(m.borrowed)} · Gifts ${inrS(m.gifts)}${m.promised?' · Promised '+inrS(m.promised):''}</div>
+ <div class="money"><div><small>Planned spend</small><b>${inrS(m.plan)}</b></div><div><small>Cash left now</small><b>${inrS(m.cash)}</b></div><div><small>${m.gap>=0?'Surplus':'Short by'}</small><b>${inrS(Math.abs(m.gap))}</b></div></div>
+ ${num(c.cap)?`<div class="pbar" style="background:#ffffff26"><i style="width:${pct(m.plan,num(c.cap))}%;background:#f3d38a"></i></div><div style="font-size:13px;margin-top:4px">${inrS(m.plan)} of ${inrS(num(c.cap))} limit</div>`:''}</section>
+ <div class="wrap" style="padding-top:0">${seg==='spend'?spendView(m):fundsView(m)}</div>`};
+function fundsView(m){const F=DATA.funds;const loans=F.filter(r=>owe(r)>0).map(r=>({r,d:fundDue(r)})).sort((a,b)=>(a.d||9e15)-(b.d||9e15));
+ return `<h3>Repay plan <span class="tag">${inr(m.toRepay)} left</span></h3><div class="list">${loans.length?loans.map(({r,d})=>{const n=d?dd(d):null;return item({t:r.name,s:esc(`Borrowed ${inr(num(r.amount))}${num(r.repaid)?' · repaid '+inr(num(r.repaid)):''}`),chips:d?chip(n<0?(-n)+' days late':n===0?'Due today':n+' days left',n<0?'bad':n<15?'au':''):chip('Set a repay date','au'),r:inr(owe(r)),rs:d?'by '+fd(iso(d)):'',av:initials(r.name),avc:n!=null&&n<0?'#c0392b':'#6e0f26',act:`data-ed="funds" data-id="${esc(r.id)}"`})}).join(''):empty('Nothing to repay.')}</div>
+ <h3>All funds</h3><div class="list">${F.length?F.slice().sort((a,b)=>S.funds.f[1].o.indexOf(a.kind)-S.funds.f[1].o.indexOf(b.kind)).map(r=>item({t:r.name,s:esc([r.kind,r.got?fd(r.got):''].filter(Boolean).join(' · ')),chips:r.kind==='Borrowed'&&!owe(r)?chip('Repaid','ok'):'',r:inr(num(r.amount)),av:r.kind==='Borrowed'?'↺':r.kind==='In hand'?'₹':r.kind==='Promised (not received)'?'…':'♥',avc:{'In hand':'#2e7d4f','Borrowed':'#6e0f26','Gift / contribution':'#b0770a'}[r.kind]||'#6d5a63',act:`data-ed="funds" data-id="${esc(r.id)}"`})).join(''):empty('Add what you have in hand, and each friend or relative who lends or gives.')}</div>`}
+function spendView(m){const B=DATA.budget,cats={};DATA.vendors.filter(v=>v.status!=='Dropped').forEach(v=>{const k=v.service||'Other';cats[k]=(cats[k]||0)+vDeal(v)});const vh=sum(DATA.vehicles.filter(v=>v.status!=='Cancelled'),v=>num(v.rate)*(num(v.qty)||1));if(vh)cats['Tilak cars']=(cats['Tilak cars']||0)+vh;B.forEach(r=>{const k=r.cat||'Other';cats[k]=(cats[k]||0)+(num(r.actual)||num(r.est))});const mx=Math.max(1,...Object.values(cats));
+ return `<h3>Where it goes</h3><div class="card">${Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="padding:6px 0"><div style="display:flex;justify-content:space-between"><span>${esc(k)}</span><b>${inr(v)}</b></div><div class="pbar"><i class="m" style="width:${pct(v,mx)}%"></i></div></div>`).join(''):'<span class="tag">Costs appear here as you add vendors, Tilak cars and expenses.</span>'}</div>
+ <div class="kv" style="margin-top:12px">${m.lines.map(([l,p,pd2])=>`<div class="card"><small>${esc(l)}</small><b>${inrS(p)}</b><div class="tag">${inrS(pd2)} paid</div></div>`).join('')}</div>
+ <h3>Other expenses <span class="tag">clothes, gifts, puja…</span></h3><div class="list">${B.length?B.map(r=>item({t:r.item,s:esc([r.cat,r.vendor,r.due?'due '+fd(r.due):''].filter(Boolean).join(' · ')),r:inr(num(r.actual)||num(r.est)),rs:num(r.paid)?inr(num(r.paid))+' paid':'',av:initials(r.cat||r.item),avc:'#5b3a8c',act:`data-ed="budget" data-id="${esc(r.id)}"`})).join(''):empty('Vendors are tracked in the Vendors tab. Add other costs here.')}</div>
+ <p style="margin-top:14px"><button data-ed="settings" data-id="main">Set an overall budget limit</button></p>`}
+
+/* ================= exports ================= */
+function menuText(){const secs=S.menu.f[1].o;return '*'+couple()+' — Wedding Menu*\n'+longDate(cfg().wedding)+'\n'+secs.map(s=>{const R=DATA.menu.filter(m=>m.section===s&&m.status!=='Dropped');return R.length?`\n*${s}*\n`+R.map(m=>'• '+m.name+(m.qty?' ('+m.qty+')':'')).join('\n'):''}).join('\n')}
+const csv=rows=>rows.map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+async function save(filename,data){const blob=data instanceof Blob?data:new Blob([data],{type:/\.json$/.test(filename)?'application/json':/\.csv$/.test(filename)?'text/csv':'text/plain'});
+ try{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}catch(_){toast('Couldn’t download here — use Copy instead')}}
+async function shareFile(filename,text,type){try{const f=new File([text],filename,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:filename});return true}}catch(e){if(e&&e.name==='AbortError')return true}return false}
+/* menu card: the device's own print → “Save as PDF” */
+function printMenu(){const secs=S.menu.f[1].o;const el=document.getElementById('print');
+ el.innerHTML=`<div class="pc"><div class="pk">Wedding Feast</div><div class="pn">${esc(couple())}</div><div class="pd">${esc(longDate(cfg().wedding))}</div><div class="pl"></div>${secs.map(s=>{const R=DATA.menu.filter(m=>m.section===s&&m.status!=='Dropped');return R.length?`<div class="ps"><h5>${esc(s)}</h5><div class="pg">${R.map(m=>`<span>${esc(m.name)}</span>`).join('')}</div></div>`:''}).join('')}<div class="pf">With love from the family</div></div>`;
+ document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(_){toast('Use your browser’s Print → Save as PDF')}},60)}
+addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+function vItemsCsv(v){return csv([['Item','Quantity','Unit','Rate (Rs)','Amount (Rs)'],...(v.items||[]).map(x=>[x.n,x.q,x.u,x.r,num(x.q)*num(x.r)||'']),['Total','','','',vItems(v)]])}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(_){toast('Couldn’t copy — long-press to select instead')}}
+
+/* ================= routing & render ================= */
+let route=['home'],raf=0;
+function fabFor(){const[t,s]=route;if(t==='d')return null;return t==='home'?['tasks',{area:'Other'}]:t==='plan'?({days:['meals',{day:'d4'}],menu:['menu',{section:'Main course',status:'Planned'}],tilak:['vehicles',{status:'Asked',seats:7,qty:1}],sweets:['sweets',{status:'To make'}],tasks:['tasks',{area:'Other'}]})[s||'days']:t==='vendors'?['vendors',{status:'Enquiry'}]:t==='v'?['pay',null]:t==='guests'?(s==='cards'?['printing',{status:'Choosing design',item:'Wedding card'}]:['guests',{card:'Not given',events:['Wedding'],people:2}]):t==='money'?(s==='spend'?['budget',{cat:'Other'}]:['funds',{kind:'Borrowed',got:iso(today()),months:2}]):null}
+function render(){clearTimeout(raf);raf=setTimeout(()=>{if(!KEY)return;
+ const[t,s]=route,v=document.getElementById('view');
+ refreshDays();const W=wd0(),wd=W?dd(W):NaN;document.getElementById('cdTop').textContent=W?(wd>0?`${wd} days to go · ${fd(cfg().wedding)}`:fd(cfg().wedding)):'';document.getElementById('names').textContent=cfg().bride&&cfg().groom?cfg().bride+' weds '+cfg().groom:'Wedding Planner';document.getElementById('mono').textContent=initials(couple())||'♥';
+ document.getElementById('nav').innerHTML=[['home','Home','home'],['plan','Plan','plan'],['vendors','Vendors','shop'],['guests','Guests','users'],['money','Money','wallet']].map(([k,l,ic])=>`<a href="#${k}" ${(k===t||(k==='vendors'&&t==='v')||(k==='guests'&&t==='d'))?'aria-current="page"':''}>${I[ic]}${l}</a>`).join('');
+ document.getElementById('msg').innerHTML='';
+ v.innerHTML=t==='v'?V.vendor(s):t==='d'?V.design(s):V[t](s);
+ const f=fabFor();const fb=document.getElementById('fab');fb.innerHTML=I.plus;fb.style.display=f?'grid':'none';fb.setAttribute('aria-label',f?'Add '+S[f[0]].one:'Add');
+ hydrateFiles();if(filt.focus){const q=document.getElementById('q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}filt.focus=false}})}
+function go(){const h=location.hash.slice(1);const i=h.indexOf('-');const t=i<0?h:h.slice(0,i),s=i<0?'':h.slice(i+1);route=['home','plan','vendors','guests','money','v','d'].includes(t)?[t,s]:['home',''];render();scrollTo(0,0)}
+addEventListener('hashchange',go);
+
+/* ================= sheet editor ================= */
+const dlg=document.getElementById('dlg'),frm=document.getElementById('frm');let cur=null;
+function field(f,v){const nm=`name="${f.k}"`;
+ if(f.t==='select')return `<label>${esc(f.l)}<select ${nm}><option value=""></option>${f.o.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return `<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`}).join('')}</select></label>`;
+ if(f.t==='multi')return `<label>${esc(f.l)}<div class="pills">${f.o.map(o=>`<label><input type="checkbox" ${nm} value="${esc(o)}" ${(v||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div></label>`;
+ if(f.t==='check')return `<div class="pills"><label><input type="checkbox" ${nm} ${v?'checked':''}>${esc(f.l)}</label></div>`;
+ if(f.t==='area')return `<label>${esc(f.l)}<textarea ${nm} rows="3">${esc(v)}</textarea></label>`;
+ const ty={num:'number',money:'number',date:'date',tel:'tel'}[f.t]||'text';
+ return `<label>${esc(f.l)}<input ${nm} type="${ty}" ${ty==='number'?'inputmode="decimal" step="any"':''} value="${esc(v)}" placeholder="${esc(f.ph||'')}"></label>`}
+function fields(fs,row){let h='',i=0;while(i<fs.length){const f=fs[i];if(f.h&&fs[i+1]&&fs[i+1].h){h+=`<div class="two">${field(f,row[f.k]??'')}${field(fs[i+1],row[fs[i+1].k]??'')}</div>`;i+=2}else{h+=field(f,row[f.k]??'');i++}}return h}
+function openSheet(c,row,{title,del}={}){frm.innerHTML=`<div class="grab"></div><h4>${esc(title)}</h4>${fields(S[c].f,row)}<div class="acts">${del?'<button type="button" id="del">Delete</button>':''}<button type="button" id="cancel">Cancel</button><button class="pri" type="submit">Save</button></div>`;dlg.showModal();const f=frm.querySelector('input:not([type=checkbox]),select,textarea');if(f&&!('ontouchstart' in window))f.focus()}
+function readForm(c){const o={};for(const f of S[c].f){if(f.t==='multi')o[f.k]=[...frm.querySelectorAll(`[name="${f.k}"]:checked`)].map(x=>x.value);else if(f.t==='check')o[f.k]=frm.querySelector(`[name="${f.k}"]`).checked;else{const v=frm.elements[f.k].value.trim();o[f.k]=(f.t==='num'||f.t==='money')?(v===''?'':num(v)):v}}return o}
+function openEd(c,id,pre){const row=id?(DATA[c].find(r=>r.id===id)||(c==='settings'?{id,...DEF}:c==='designs'?{id,status:'Not started'}:null)):Object.assign({},pre||{});if(!row)return;cur={c,id};
+ if(c==='settings')Object.keys(DEF).forEach(k=>{if(row[k]==null)row[k]=DEF[k]});
+ openSheet(c,row,{title:(id?'Edit ':'New ')+S[c].one,del:id&&c!=='settings'})}
+function openSub(kind,vid,i){const v=DATA.vendors.find(x=>x.id===vid);if(!v)return;const arr=kind==='pay'?'payments':'items';const row=i!=null&&i!==''?(v[arr]||[])[+i]:(kind==='pay'?{d:iso(today()),m:'UPI'}:{});cur={c:kind,vid,i:i!=null&&i!==''?+i:null};
+ openSheet(kind,row||{},{title:kind==='pay'?(cur.i!=null?'Edit payment':'Record payment'):kind==='item'?(cur.i!=null?'Edit item':'Add item'):'Paste vendor list',del:cur.i!=null})}
+frm.addEventListener('submit',async e=>{e.preventDefault();if(!cur)return;const{c}=cur;const o=readForm(c);
+ if(c==='gpaste'){const lines=String(o.txt||'').split(/\n+/).map(l=>l.trim()).filter(Boolean);dlg.close();let n=0;
+  for(const l of lines){const p=l.split(/\s*[,\t;|]\s*/);const name=p.shift();let place='',phone='',people='';
+   for(const x of p){const digits=x.replace(/[^\d]/g,'');if(digits.length>=7&&!phone)phone=x;else if(/^\d{1,2}$/.test(x)&&!people)people=num(x);else if(!place)place=x}
+   await put('guests',uid('gu'),{name,place,phone,people:people||'',group:o.group,events:o.events,card:'Not given',by:'',notes:'',created:new Date().toISOString()});n++}
+  toast(`Added ${n} families`);return}
+ if(['pay','item','paste'].includes(c)){const v=DATA.vendors.find(x=>x.id===cur.vid);if(!v)return;const nv={...v,payments:[...(v.payments||[])],items:[...(v.items||[])]};
+  if(c==='paste'){const add=String(o.txt||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const ns=l.match(/\d+(?:\.\d+)?/g)||[];const n=l.replace(/₹/g,' ').replace(/\b(rs|inr)\.?(?=\s|\d|$)/ig,' ').replace(/\d+(?:\.\d+)?/g,' ').replace(/(^|\s)[x×](?=\s|$)/g,' ').replace(/[@|,:–—]|\s-\s/g,' ').replace(/\s+/g,' ').trim()||l;return {n,q:ns[0]?num(ns[0]):'',r:ns[1]?num(ns[1]):'',u:''}});nv.items.push(...add);toast(`Added ${add.length} items`)}
+  else{const arr=c==='pay'?nv.payments:nv.items;if(cur.i!=null)arr[cur.i]=o;else arr.push(o)}
+  put('vendors',v.id,nv);dlg.close();return}
+ const id=cur.id||uid(c.slice(0,2));if(!cur.id)o.created=new Date().toISOString();
+ put(c,id,Object.assign({},cur.id?DATA[c].find(r=>r.id===id)||{}:{},o));dlg.close();if(c==='vendors'&&!cur.id)location.hash='v-'+id});
+frm.addEventListener('click',e=>{const id=e.target.id;if(id==='cancel')dlg.close();if(id==='del'){const{c}=cur;
+ if(['pay','item'].includes(c)){const v=DATA.vendors.find(x=>x.id===cur.vid);const old=JSON.parse(JSON.stringify(v));const nv={...v,payments:[...(v.payments||[])],items:[...(v.items||[])]};(c==='pay'?nv.payments:nv.items).splice(cur.i,1);put('vendors',v.id,nv);dlg.close();toast('Deleted '+S[c].one,()=>put('vendors',v.id,old));return}
+ const old=DATA[c].find(r=>r.id===cur.id);remove(c,cur.id);dlg.close();toast('Deleted '+S[c].one,()=>put(c,old.id,old));if(c==='vendors')location.hash='vendors'}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ================= data writes ================= */
+const clean=o=>{const r={};for(const k in o)if(k!=='id')r[k]=o[k];return r};
+/* ================= encrypted on-device storage =================
+   Everything is sealed with AES-256-GCM using a key made from the PIN (PBKDF2-SHA256, 310k rounds).
+   The PIN itself is never stored; a wrong PIN simply fails to open the vault. */
+const VK='wp-vault-v1',OLD='aa-wedding-planner-v1',TK='wp-tries';let DEL={},KEY=null,SALT=null,saving=Promise.resolve(),saveT=0;
+const TE=new TextEncoder(),TD=new TextDecoder(),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const toB=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const fromB=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+async function deriveKey(pin,salt){const base=await crypto.subtle.importKey('raw',TE.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,bytes){const iv=rnd(12);return {iv,ct:new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes))}}
+async function unseal(key,iv,ct){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct))}
+function snapshot(){const o={v:3,del:DEL};COLL.forEach(c=>o[c]=DATA[c]);return o}
+async function writeVault(){if(!KEY)return;const{iv,ct}=await seal(KEY,TE.encode(JSON.stringify(snapshot())));try{localStorage.setItem(VK,JSON.stringify({v:1,salt:toB(SALT),iv:toB(iv),ct:toB(ct)}))}catch(_){toast('Phone storage is full — save a backup and remove old photos')}}
+function saveLocal(){clearTimeout(saveT);saveT=setTimeout(()=>{saving=saving.then(writeVault).catch(()=>{})},120)}
+function vault(){try{return JSON.parse(localStorage.getItem(VK)||'null')}catch(_){return null}}
+async function openVault(pin){const v=vault();if(!v)return false;const salt=fromB(v.salt);const key=await deriveKey(pin,salt);
+ try{const j=JSON.parse(TD.decode(await unseal(key,fromB(v.iv),fromB(v.ct))));KEY=key;SALT=salt;COLL.forEach(c=>DATA[c]=Array.isArray(j[c])?j[c]:[]);DEL=j.del||{};return true}catch(_){return false}}
+async function reloadVault(){const v=vault();if(!v||!KEY)return;try{const j=JSON.parse(TD.decode(await unseal(KEY,fromB(v.iv),fromB(v.ct))));COLL.forEach(c=>DATA[c]=Array.isArray(j[c])?j[c]:[]);DEL=j.del||{};render()}catch(_){}}
+let asked=false;function keepSafe(){if(asked)return;asked=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}}
+async function put(c,id,o){const rec=clean(o);rec.upd=Date.now();const i=DATA[c].findIndex(r=>r.id===id);if(i>=0)DATA[c][i]={...rec,id};else DATA[c].push({...rec,id});delete DEL[c+'/'+id];render();saveLocal();keepSafe()}
+async function remove(c,id){DATA[c]=DATA[c].filter(r=>r.id!==id);DEL[c+'/'+id]=Date.now();render();saveLocal()}
+/* file store */
+let idbP=null;
+function idb(){return idbP||(idbP=new Promise((res,rej)=>{const r=indexedDB.open('aa-wedding-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function fx(mode,fn){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f',mode),st=t.objectStore('f');const q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
+const rawFiles={put:(id,v)=>fx('readwrite',s=>s.put(v,id)),get:id=>fx('readonly',s=>s.get(id)),del:id=>fx('readwrite',s=>s.delete(id)),keys:()=>fx('readonly',s=>s.getAllKeys())};
+const fileStore={
+ put:async(id,blob)=>{const{iv,ct}=await seal(KEY,new Uint8Array(await blob.arrayBuffer()));return rawFiles.put(id,{iv,ct,type:blob.type||''})},
+ get:async id=>{const r=await rawFiles.get(id);if(!r)return null;if(r instanceof Blob)return r;try{return new Blob([await unseal(KEY,r.iv,r.ct)],{type:r.type})}catch(_){return null}},
+ del:id=>rawFiles.del(id)};
+const urlCache={};
+async function fileUrl(id){if(!KEY)return null;if(urlCache[id])return urlCache[id];const b=await fileStore.get(id).catch(()=>null);if(!b)return null;return urlCache[id]=URL.createObjectURL(b)}
+function hydrateFiles(){document.querySelectorAll('[data-fid]').forEach(async el=>{const u=await fileUrl(el.dataset.fid);if(!u){el.classList.add('missing');return}if(el.tagName==='IMG')el.src=u;else el.href=u})}
+function toast(t,undo){const el=document.getElementById('toast');clearTimeout(toastT);el.innerHTML=`<span>${esc(t)}</span>${undo?'<button id="undo">Undo</button>':''}`;el.style.display='flex';if(undo)document.getElementById('undo').onclick=()=>{undo();el.style.display='none'};toastT=setTimeout(()=>el.style.display='none',5000)}
+
+/* ================= events ================= */
+let upVendor=null,upDesign=null;
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-dshare],[data-dsave],[data-ddel],[data-delfile],[data-add],[data-ed],[data-tog],[data-sub],[data-x],[data-sv],[data-g],[data-give]');if(!t)return;
+ if(t.tagName==='A')e.preventDefault();
+ const d=t.dataset;
+ if(d.dshare!=null||d.dsave!=null||d.ddel!=null){designFile(d);return}
+ if(d.x==='dupload'){const f=FMT.find(x=>x.k===d.k);upDesign=d.k;const fi=document.getElementById('fileIn');fi.accept=f.acc;fi.click();return}
+ if(d.x==='ecard-jpg'){ecard('jpg');return}
+ if(d.x==='ecard-pdf'){ecard('pdf');return}
+ if(d.x==='copylink'){const r=DATA.designs.find(x=>x.id===d.k);if(r&&r.url)copy(r.url);return}
+ if(d.give){const g=DATA.guests.find(x=>x.id===d.give);if(g){const old={...g};put('guests',g.id,{...g,card:d.how});toast('Marked: '+d.how,()=>put('guests',old.id,old))}return}
+ if(d.x==='guests-paste'){cur={c:'gpaste'};openSheet('gpaste',{group:'Relatives',events:['Wedding']},{title:'Paste guest list'});return}
+ if(d.x==='guests-csv'){save('guest-list.csv',csv([['Name / family','Group','People','Village / town','Phone','Invited to','Card','Given by','Notes'],...DATA.guests.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(g=>[g.name,g.group,g.people,g.place,g.phone,(g.events||[]).join(' / '),g.card,g.by,g.notes])]));return}
+ if(d.x==='backup'){backup(false);return}
+ if(d.x==='pin'){changePin();return}
+ if(d.x==='share-backup'){backup(true);return}
+ if(d.x==='install'&&deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null;render()});return}
+ if(d.delfile!=null){e.preventDefault();e.stopPropagation();const v=DATA.vendors.find(x=>x.id===d.v);if(!v)return;const files=[...(v.files||[])];const [f]=files.splice(+d.delfile,1);const old={...v};put('vendors',v.id,{...v,files});toast('Removed '+(f&&f.name||'file'),()=>put('vendors',old.id,old));setTimeout(()=>{if(f&&!DATA.vendors.some(x=>(x.files||[]).some(y=>y.id===f.id)))fileStore.del(f.id).catch(()=>{})},6000);return}
+ if(d.x==='restore'){document.getElementById('restoreIn').click();return}
+ if(d.add!=null){let pre={};try{pre=JSON.parse(d.pre||'{}')}catch(_){}openEd(d.add,null,pre)}
+ else if(d.ed){e.stopPropagation();openEd(d.ed,d.id)}
+ else if(d.tog){const r=DATA.tasks.find(x=>x.id===d.tog);if(r)put('tasks',r.id,{...r,done:!r.done})}
+ else if(d.sub)openSub(d.sub,d.v,d.i);
+ else if(d.sv!=null){filt.sv=d.sv;render()}
+ else if(d.g!=null){filt.g=d.g;render()}
+ else if(d.x){const v=DATA.vendors.find(x=>x.id===d.v);
+  if(d.x==='menu-pdf')printMenu();
+  if(d.x==='menu-csv')save('wedding-menu.csv',csv([['Section','Dish','Quantity','Vendor','Cost (Rs)','Status','Notes'],...S.menu.f[1].o.flatMap(s=>DATA.menu.filter(m=>m.section===s).map(m=>[s,m.name,m.qty,m.vendor,m.cost,m.status,m.notes]))]));
+  if(d.x==='menu-copy')copy(menuText());
+  if(d.x==='items-csv'&&v)save((v.name||'vendor').replace(/[^\w ]+/g,'')+' list.csv',vItemsCsv(v));
+  if(d.x==='items-copy'&&v)copy(v.name+'\n'+(v.items||[]).map(x=>`• ${x.n}${x.q?' — '+x.q+' '+(x.u||''):''}${x.r?' @ ₹'+x.r:''}`).join('\n'));
+  if(d.x==='upload'&&v){upVendor=v.id;upDesign=null;const fi=document.getElementById('fileIn');fi.accept='image/*,application/pdf,text/csv,text/plain';fi.click()}}});
+document.getElementById('fab').addEventListener('click',()=>{const f=fabFor();if(!f)return;if(f[0]==='pay')openSub('pay',route[1]);else openEd(f[0],null,f[1])});
+document.addEventListener('input',e=>{if(e.target.id==='q'){filt.q=e.target.value;document.getElementById('glist').innerHTML=guestList()}});
+document.getElementById('fileIn').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';
+ if(upDesign){const k=upDesign;upDesign=null;const added=[];for(const f of fs){if(f.size>80e6){toast(f.name+' is over 80 MB');continue}const id=uid('fi');try{await fileStore.put(id,f);added.push({id,name:f.name,type:f.type})}catch(_){toast('Couldn’t save '+f.name+' — storage may be full')}}
+  if(added.length)addDesignFiles(k,added);return}
+ const v=DATA.vendors.find(x=>x.id===upVendor);if(!v||!fs.length)return;
+ const added=[];for(const f of fs){if(f.size>15e6){toast(f.name+' is over 15 MB');continue}const id=uid('fi');try{await fileStore.put(id,f);added.push({id,name:f.name,type:f.type})}catch(_){toast('Couldn’t save '+f.name+' — storage may be full')}}
+ if(added.length){const nv=DATA.vendors.find(x=>x.id===v.id);put('vendors',v.id,{...nv,files:[...(nv.files||[]),...added]});toast('Saved '+added.length+' file'+(added.length>1?'s':''))}});
+
+/* first run on a device with no shared database: start from the family's plan (never written to the shared database) */
+function starter(){
+ const M=(day,meal,people,menu='')=>({id:day+'-'+meal.toLowerCase().split(' ')[0],day,meal,people,menu,cook:''});
+ DATA.meals=[M('d3','Sweets prep','','Make dry sweets: gaja, khaja, laddu, bundia'),M('d4','Lunch',150),M('d4','Dinner',50),M('d5','Breakfast',55),M('d5','Lunch',55),M('d5','Dinner',55),M('d6','Breakfast',55),M('d6','Lunch',55),M('d6','Dinner',150,'Haldi evening'),M('d7','Breakfast',55),M('d7','Lunch',55),M('d7','Dinner',150,'Mehendi evening'),M('d8','Dinner',750,'About 150 baraati + 550–600 from our side')];
+ const mn=[['Golgappa (two counters: sarati & baraati)','Counters & starters','5000 pcs'],['Ice cream — Sudha or Rolex','Counters & starters','About 50 kg'],['Chowmein & Manchurian','Counters & starters'],['Chaat, tikki, kurkura','Counters & starters'],['Cocktail','Counters & starters'],['Litti Chokha','Counters & starters'],['Sweet corn chaat','Counters & starters','','Discussing','Check the cost before confirming'],['Hara bhara kebab or Paneer chilli','Counters & starters','','Discussing','Pick one'],['Paan','Extras'],['Mix veg','Main course'],['Matar paneer','Main course'],['Mushroom masala','Main course'],['Veg plain pulao','Main course'],['Dal tadka','Main course'],['Puri, kachori','Main course'],['Palak kachori','Main course'],['Tandoori / butter naan','Main course'],['Papad','Main course'],['Dahi bada','Main course'],['Salad','Main course'],['Chutney (dry fruits)','Main course'],['Gulab jamun','Desserts'],['White rasgulla (medium)','Desserts'],['Moong halwa','Desserts']];
+ DATA.menu=mn.map(([name,section,qty='',status='Planned',notes=''],i)=>({id:'m'+String(i+1).padStart(2,'0'),name,section,qty,vendor:'',cost:'',status,notes}));
+ DATA.sweets=['Gaja','Khaja','Laddu','Bundia'].map(n=>({id:n.toLowerCase(),name:n,total:'',tilak:'',serve:'',family:'',groom:'',maker:'',cost:'',status:'To make'}));
+ const O=n=>addD(cfg().wedding,n);const tk=[['Write down money in hand and who will lend','Money',O(-113)],['Make the guest list (families, village, phone)','Guests',O(-97)],['Choose card design and wording','Cards',O(-82)],['Check card proof: names, dates, spellings','Cards',O(-68)],['Print cards','Cards',O(-54)],['Book vehicles for Tilak (150 people)','Tilak',O(-38)],['Book halwai for dry sweets','Sweets',O(-38)],['Book caterer for the wedding menu','Food',O(-38)],['Give out all cards','Cards',O(-28)],['Arrange cook for home meals 4–7 May','Food',O(-23)],['Order ice cream (Sudha or Rolex, about 50 kg)','Food',O(-7)],['Make dry sweets','Sweets',O(-5)],['Confirm every Tilak vehicle and driver','Tilak',O(-5)],['Pack sweets for family and the groom’s house','Sweets',O(1)]];
+ DATA.tasks=tk.map(([task,area,due],i)=>({id:'t'+String(i+1).padStart(2,'0'),task,area,due,who:'',done:false,notes:''}));
+ saveLocal()}
+
+/* ================= invitation designs ================= */
+function addDesignFiles(k,added){const d=DATA.designs.find(x=>x.id===k)||{id:k,status:'Designing'};put('designs',k,{...d,files:[...(d.files||[]),...added]});toast('Saved '+added.length+' file'+(added.length>1?'s':''))}
+async function designFile(ds){const k=ds.k,d=DATA.designs.find(x=>x.id===k);if(!d)return;const i=+(ds.dshare??ds.dsave??ds.ddel);const f=(d.files||[])[i];if(!f)return;
+ if(ds.ddel!=null){const old={...d};const files=[...d.files];files.splice(i,1);put('designs',k,{...d,files});toast('Removed '+f.name,()=>put('designs',k,old));setTimeout(()=>{if(!DATA.designs.some(x=>(x.files||[]).some(y=>y.id===f.id)))fileStore.del(f.id).catch(()=>{})},6000);return}
+ const b=await fileStore.get(f.id);if(!b){toast('File not found on this device');return}
+ if(ds.dshare!=null){try{const file=new File([b],f.name,{type:f.type||b.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:couple()+' — invitation'});return}}catch(e){if(e&&e.name==='AbortError')return}toast('Sharing files isn’t supported here — saved it instead')}
+ save(f.name,b)}
+function wrapText(x,t,maxW){const w=String(t).split(' '),out=[];let l='';for(const s of w){const tt=l?l+' '+s:s;if(x.measureText(tt).width>maxW&&l){out.push(l);l=s}else l=tt}if(l)out.push(l);return out}
+async function drawCard(){try{await document.fonts.load('400 40px "Tiro Devanagari Hindi"');await document.fonts.load('600 30px Mukta')}catch(_){}
+ const c=cfg(),W=1080,H=1500,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const g=x.createRadialGradient(W*.75,0,50,W*.5,H*.4,H);g.addColorStop(0,'#9d1f3d');g.addColorStop(.5,'#6e0f26');g.addColorStop(1,'#3a0713');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const au=x.createLinearGradient(0,0,0,H);au.addColorStop(0,'#fff1cf');au.addColorStop(1,'#d9a441');
+ x.strokeStyle='#d9a441';x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);x.lineWidth=2;x.strokeRect(54,54,W-108,H-108);
+ x.save();x.globalAlpha=.18;x.strokeStyle='#f3d38a';x.lineWidth=2;for(let i=0;i<24;i++){x.beginPath();x.ellipse(W/2,250,30,120,i*Math.PI/12,0,Math.PI*2);x.stroke()}x.restore();
+ x.textAlign='center';x.fillStyle=au;const serif='"Tiro Devanagari Hindi", Georgia, serif',sans='Mukta, "Noto Sans Devanagari", sans-serif';
+ x.font='56px '+serif;x.fillText('॥ शुभ विवाह ॥',W/2,270);
+ x.fillStyle='#f3d38a';x.font='30px '+sans;x.fillText((c.host?'With joy, '+c.host:'With joy, our families')+' invite you',W/2,380);x.fillText('to the wedding of',W/2,425);
+ x.fillStyle=au;x.font='104px '+serif;let y=560;
+ if(c.bride&&c.groom){x.fillText(c.bride,W/2,y);x.font='56px '+serif;x.fillText('&',W/2,y+80);x.font='104px '+serif;x.fillText(c.groom,W/2,y+190);y+=190}else{x.fillText(couple(),W/2,y)}
+ x.fillStyle='#d9a441';x.fillRect(W/2-120,y+50,240,3);y+=130;
+ const ev=DAYS.filter(d=>['d4','d6','d7','d8'].includes(d.k)&&d.date);x.font='600 34px '+sans;
+ for(const d of ev){x.fillStyle='#f3d38a';x.textAlign='right';x.fillText(d.name,W/2-30,y);x.textAlign='left';x.fillStyle='#fff3e6';x.font='400 34px '+sans;x.fillText(pd(d.date).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'long',year:'numeric'}),W/2+10,y);x.font='600 34px '+sans;y+=66}
+ x.textAlign='center';if(c.venue){y+=20;x.fillStyle='#f3d38a';x.font='600 30px '+sans;x.fillText('VENUE',W/2,y);y+=50;x.fillStyle='#fff3e6';x.font='34px '+sans;for(const l of wrapText(x,c.venue,W-260)){x.fillText(l,W/2,y);y+=46}}
+ x.fillStyle='#f3d38a';x.font='italic 30px '+serif;x.fillText('Your presence is our blessing',W/2,H-110);
+ return cv}
+async function ecard(kind){toast('Making your card…');const cv=await drawCard();const name=(couple().replace(/[^\w ]+/g,'').replace(/\s+/g,'-')||'wedding')+'-invitation';
+ if(kind==='jpg'){const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const id=uid('fi');await fileStore.put(id,b);addDesignFiles('jpeg',[{id,name:name+'.jpg',type:'image/jpeg'}]);return}
+ const el=document.getElementById('print');el.innerHTML=`<img src="${cv.toDataURL('image/jpeg',.92)}" style="width:148mm;height:auto;display:block;margin:0 auto">`;document.body.classList.add('printing');toast('Choose “Save as PDF” in the print window');setTimeout(()=>{try{window.print()}catch(_){toast('Use your browser’s Print → Save as PDF')}},120)}
+
+/* ================= backup / restore ================= */
+const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(b)});
+async function backupText(withFiles){const out={app:'wedding-planner',v:3,saved:new Date().toISOString(),del:DEL};COLL.forEach(c=>out[c]=DATA[c]);
+ if(withFiles){out.files={};for(const v of DATA.vendors)for(const f of v.files||[]){const bl=await fileStore.get(f.id).catch(()=>null);if(bl)out.files[f.id]=await b64(bl)}}
+ const{iv,ct}=await seal(KEY,TE.encode(JSON.stringify(out)));return JSON.stringify({app:'wedding-planner',enc:'AES-GCM/PBKDF2',salt:toB(SALT),iv:toB(iv),ct:toB(ct)})}
+async function backup(share){toast('Preparing locked backup…');const name='wedding-planner-'+iso(today())+'.json';const txt=await backupText(true);
+ if(share&&await shareFile(name,txt,'application/json'))return;await save(name,txt);toast('Backup saved. It opens only with your PIN.')}
+async function readBackup(file){let j;try{j=JSON.parse(await file.text())}catch(_){return null}
+ if(j.enc){const salt=fromB(j.salt),iv=fromB(j.iv),ct=fromB(j.ct);
+  if(SALT&&toB(salt)===toB(SALT)){try{return JSON.parse(TD.decode(await unseal(KEY,iv,ct)))}catch(_){}}
+  const pin=await askPin('This backup was locked with a different PIN. Enter that PIN to open it.');if(!pin)return 'cancel';
+  try{return JSON.parse(TD.decode(await unseal(await deriveKey(pin,salt),iv,ct)))}catch(_){toast('Wrong PIN for this backup');return 'cancel'}}
+ return j}
+async function restore(file){const j=await readBackup(file);if(j==='cancel')return;if(!j||!/planner/.test(j.app||'')){toast('That file isn’t a planner backup');return}
+ let add=0,upd=0,gone=0;const theirDel=j.del||{};
+ for(const c of COLL){if(!Array.isArray(j[c]))continue;for(const r of j[c]){if(!r||!r.id)continue;const k=c+'/'+r.id;const mine=DATA[c].find(x=>x.id===r.id);
+  if(DEL[k]&&DEL[k]>=(r.upd||0))continue;
+  if(!mine){DATA[c].push(r);add++}else if((r.upd||0)>(mine.upd||0)){Object.assign(DATA[c][DATA[c].indexOf(mine)],r);upd++}}}
+ for(const k in theirDel){const[c,id]=k.split('/');if(!DATA[c])continue;const mine=DATA[c].find(x=>x.id===id);if(mine&&(mine.upd||0)<=theirDel[k]){DATA[c]=DATA[c].filter(x=>x.id!==id);gone++}DEL[k]=Math.max(DEL[k]||0,theirDel[k])}
+ if(j.files)for(const id in j.files){try{if(!(await fileStore.get(id))){const bl=await (await fetch(j.files[id])).blob();await fileStore.put(id,bl)}}catch(_){}}
+ saveLocal();render();toast(`Imported: ${add} new, ${upd} updated${gone?', '+gone+' removed':''}`)}
+document.getElementById('restoreIn')?.addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)restore(f)});
+
+/* ================= lock, setup, PIN ================= */
+const lockEl=document.getElementById('lock');
+function showLock(html){document.body.classList.add('locked');lockEl.hidden=false;lockEl.innerHTML=`<div class="lk">${html}</div>`;const f=lockEl.querySelector('input');if(f)setTimeout(()=>f.focus(),50)}
+function hideLock(){document.body.classList.remove('locked');lockEl.hidden=true;lockEl.innerHTML=''}
+const tries=()=>{try{return JSON.parse(localStorage.getItem(TK)||'{"n":0,"until":0}')}catch(_){return{n:0,until:0}}};
+function unlockScreen(msg=''){showLock(`<div class="mono">♥</div><h1>Wedding Planner</h1><p>Enter your PIN to open.</p>
+ <form id="unlockF" class="lk" style="gap:12px"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" maxlength="12" aria-label="PIN"><div class="err" id="lkErr">${esc(msg)}</div><button class="pri" type="submit">Unlock</button></form>
+ <button class="ghost" id="forgot" type="button">Forgot PIN?</button>`)}
+function setupScreen(hasOld){showLock(`<div class="mono">♥</div><h1>Set up your planner</h1><p>These details stay only on this device, locked with your PIN.</p>
+ <form id="setupF" class="lk" style="gap:10px">
+ <div class="two"><label>Bride<input name="bride" required autocomplete="off"></label><label>Groom<input name="groom" required autocomplete="off"></label></div>
+ <div class="two"><label>Wedding date<input name="wedding" type="date" required></label><label>Tilak date<input name="tilak" type="date"></label></div>
+ <div class="two"><label>Create PIN<input name="p1" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="12" required placeholder="6+ digits"></label><label>Repeat PIN<input name="p2" type="password" inputmode="numeric" autocomplete="new-password" required></label></div>
+ ${hasOld?'<div class="note">Planner data already on this device will be locked with this PIN.</div>':`<label class="opt"><input type="checkbox" name="tpl" checked> Start with the planning template (meals, menu, sweets, tasks)</label>`}
+ <div class="note">A forgotten PIN can’t be recovered — without it nobody can open this data, not even you. Write it somewhere safe.</div>
+ <div class="err" id="lkErr"></div><button class="pri" type="submit">Lock &amp; start</button></form>`)}
+function pinPrompt(title){return new Promise(res=>{const prev=lockEl.innerHTML,wasLocked=!lockEl.hidden;showLock(`<div class="mono">♥</div><p>${esc(title)}</p><form id="askF" class="lk" style="gap:12px"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" maxlength="12"><button class="pri" type="submit">OK</button><button class="ghost" type="button" id="askCancel">Cancel</button></form>`);
+ const done=v=>{if(wasLocked){lockEl.innerHTML=prev}else hideLock();res(v)};
+ document.getElementById('askF').onsubmit=e=>{e.preventDefault();done(document.getElementById('pin').value.trim())};document.getElementById('askCancel').onclick=()=>done(null)})}
+const askPin=pinPrompt;
+function lockNow(){if(!KEY)return;clearTimeout(saveT);saving=saving.then(writeVault).finally(()=>{KEY=null;COLL.forEach(c=>DATA[c]=[]);DEL={};for(const k in urlCache){URL.revokeObjectURL(urlCache[k]);delete urlCache[k]}dlg.open&&dlg.close();document.getElementById('view').innerHTML='';unlockScreen()})}
+lockEl.addEventListener('submit',async e=>{const f=e.target;
+ if(f.id==='unlockF'){e.preventDefault();const t=tries();if(Date.now()<t.until){document.getElementById('lkErr').textContent=`Too many tries. Wait ${Math.ceil((t.until-Date.now())/1000)} s.`;return}
+  const pin=document.getElementById('pin').value.trim();if(!pin)return;document.getElementById('lkErr').textContent='Opening…';
+  if(await openVault(pin)){localStorage.removeItem(TK);hideLock();go();return}
+  t.n++;if(t.n>=5)t.until=Date.now()+30000*Math.pow(2,t.n-5);localStorage.setItem(TK,JSON.stringify(t));unlockScreen(t.n>=5?`Wrong PIN. Locked for ${Math.round(30*Math.pow(2,t.n-5))} s.`:'Wrong PIN.')}
+ if(f.id==='setupF'){e.preventDefault();const v=Object.fromEntries(new FormData(f));const err=document.getElementById('lkErr');
+  if(!/^\d{6,12}$/.test(v.p1)){err.textContent='Use 6 to 12 digits for the PIN.';return}if(v.p1!==v.p2){err.textContent='The two PINs don’t match.';return}
+  err.textContent='Locking…';SALT=rnd(16);KEY=await deriveKey(v.p1,SALT);
+  let old=null;try{old=JSON.parse(localStorage.getItem(OLD)||'null')}catch(_){}
+  if(old){COLL.forEach(c=>DATA[c]=Array.isArray(old[c])?old[c]:[]);DEL=old.del||{}}
+  const st=DATA.settings.find(x=>x.id==='main')||{id:'main',...DEF};Object.assign(st,{bride:v.bride.trim(),groom:v.groom.trim(),wedding:v.wedding,tilak:v.tilak||addD(v.wedding,-4),upd:Date.now()});
+  DATA.settings=[st,...DATA.settings.filter(x=>x.id!=='main')];
+  if(!old&&v.tpl)starter();
+  /* re-lock any photos saved before the PIN existed */
+  try{for(const k of await rawFiles.keys()){const r=await rawFiles.get(k);if(r instanceof Blob)await fileStore.put(k,r)}}catch(_){}
+  await writeVault();localStorage.removeItem(OLD);hideLock();go();toast('Your planner is locked with your PIN')}});
+lockEl.addEventListener('click',e=>{if(e.target.id==='forgot'){showLock(`<div class="mono">!</div><h1>Forgot PIN?</h1><p>Without the PIN the saved data can’t be opened. You can erase this device’s planner and start again, then Import a backup if you remember that backup’s PIN.</p>
+ <form id="wipeF" class="lk" style="gap:12px"><input id="wipe" placeholder="Type ERASE to confirm" autocomplete="off" style="letter-spacing:normal"><button class="pri" type="submit">Erase this device’s planner</button><button class="ghost" type="button" id="back">Back</button></form>`)}
+ if(e.target.id==='back')unlockScreen()});
+lockEl.addEventListener('submit',async e=>{if(e.target.id!=='wipeF')return;e.preventDefault();if(document.getElementById('wipe').value.trim()!=='ERASE')return;
+ localStorage.removeItem(VK);localStorage.removeItem(TK);try{for(const k of await rawFiles.keys())await rawFiles.del(k)}catch(_){}COLL.forEach(c=>DATA[c]=[]);DEL={};setupScreen(false)});
+async function changePin(){const cur=await askPin('Enter your current PIN');if(!cur)return;const v=vault();
+ const k0=await deriveKey(cur,fromB(v.salt));try{await unseal(k0,fromB(v.iv),fromB(v.ct))}catch(_){toast('That isn’t your current PIN');return}
+ const p1=await askPin('New PIN (6 to 12 digits)');if(!p1)return;if(!/^\d{6,12}$/.test(p1)){toast('Use 6 to 12 digits');return}
+ const p2=await askPin('Repeat the new PIN');if(p1!==p2){toast('The two PINs don’t match');return}
+ toast('Re-locking everything…');const oldKey=KEY;const files=[];for(const k of await rawFiles.keys())files.push([k,await fileStore.get(k)]);
+ SALT=rnd(16);KEY=await deriveKey(p1,SALT);for(const[k,b]of files)if(b)await fileStore.put(k,b);await writeVault();toast('PIN changed. Old backups still open with the old PIN.')}
+document.getElementById('lockBtn').addEventListener('click',lockNow);
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(KEY&&hiddenAt&&Date.now()-hiddenAt>120000)lockNow()});
+
+/* ================= start ================= */
+ready=true;
+if(!crypto.subtle){showLock('<h1>Open over https</h1><p>This planner needs a secure (https) link to lock your data.</p>')}
+else if(vault())unlockScreen();
+else setupScreen(!!localStorage.getItem(OLD));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(KEY)render()});
+addEventListener('appinstalled',()=>{deferredInstall=null;toast('Installed — find it on your home screen');if(KEY)render()});
+addEventListener('storage',e=>{if(e.key===VK&&KEY)reloadVault()});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

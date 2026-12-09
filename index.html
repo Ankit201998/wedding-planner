@@ -13,125 +13,186 @@
 <meta name="apple-mobile-web-app-title" content="Wedding">
 <title>Wedding Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Hind:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-/* VOICE: a premium Indian wedding planner's own app — calm, rich, exact
-   IDEA: the invitation card in your pocket — maroon & gold foil hero, toran arch, then crisp working cards
-   PICTURE: hero with a gold mandala and countdown, the five events as coloured tickets
-   COLOUR and TYPE: maroon field, gold foil accent, each event its own colour (haldi yellow, mehendi green); Tiro Devanagari + Mukta
-   LAYOUT: phone column, sticky top bar, bottom tab bar, segmented pills, cards, slide-up sheets */
+/* VOICE: a calm, exact planner for a busy wedding household — quick to add to, clear at a glance
+   IDEA: the five days as a mala (beads on a thread) — the one bold element; everything else quiet
+   COLOUR: kumkum red #7A0E2A, haldi #E9A50B for highlights, mehendi #3C6E2F for done, white grouped lists on rose-grey #F5F0F2
+   TYPE: Tiro Devanagari Hindi for titles and figures, Hind for everything you read and tap
+   LAYOUT: one phone column, large titles, inset grouped lists with hairline separators, sheets that rise from the bottom */
 :root{color-scheme:light dark;
---bg:light-dark(#f4eef0,#120a0c);--app:light-dark(#faf7f8,#170d10);--card:light-dark(#ffffff,#21141a);--ink:light-dark(#2b1118,#f7ecef);--mute:light-dark(#7a6168,#bfa7ae);--line:light-dark(#eee1e5,#33222a);
---m:#6e0f26;--m2:light-dark(#6e0f26,#e0738b);--gold:#d9a441;--gold2:#f3d38a;--ok:light-dark(#2e7d4f,#7fd3a0);--bad:light-dark(#c0392b,#ff8f80);--chip:light-dark(#f7eef1,#2a1a20);
---sh:0 1px 2px #2b11180d,0 6px 20px #2b111812}
+--bg:light-dark(#efe8eb,#0f0a0c);--app:light-dark(#f5f0f2,#140d10);--card:light-dark(#ffffff,#1d1418);--card2:light-dark(#faf6f8,#241a1f);
+--ink:light-dark(#241016,#f6ecef);--mute:light-dark(#76626a,#b9a6ad);--faint:light-dark(#a8959c,#7e6c73);--line:light-dark(#ece2e6,#30232a);
+--m:#7a0e2a;--m2:light-dark(#7a0e2a,#ef8aa2);--mtint:light-dark(#f8e9ee,#341a23);
+--gold:#e9a50b;--gold2:#f6d27a;--ok:light-dark(#3c6e2f,#8fd17a);--oktint:light-dark(#e9f2e5,#1c2a17);--bad:light-dark(#b42318,#ff9a8c);--badtint:light-dark(#fbe9e7,#341714);
+--chip:light-dark(#f3ecef,#2a1f24);--r:20px;--r2:14px;
+--sh:light-dark(0 1px 0 #2410160a,#0000);--lift:0 10px 30px light-dark(#7a0e2a26,#0008)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
-.app{max-width:560px;margin:auto;min-height:100vh;background:var(--app);padding-bottom:96px;position:relative}
-.disp{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
-.bar-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--app) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.mono{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--m);color:var(--gold2);font:16px "Tiro Devanagari Hindi",serif;flex:none;box-shadow:inset 0 0 0 2px var(--gold)}
-.bar-top .t{flex:1;line-height:1.15}.bar-top .t b{display:block;font:18px "Tiro Devanagari Hindi",serif}.bar-top .t small{color:var(--mute);font-size:13px}
-.wrap{padding:16px}
-h2{font:30px/1.1 "Tiro Devanagari Hindi",serif;margin:6px 0 4px}h3{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
-.hero{position:relative;margin:16px;border-radius:24px;padding:22px 20px 20px;color:#fff3e6;background:radial-gradient(120% 90% at 100% 0,#9d1f3d 0,#6e0f26 45%,#4a0918 100%);overflow:hidden;box-shadow:0 12px 30px #6e0f2640}
-.hero svg.md{position:absolute;right:-70px;top:-70px;width:250px;height:250px;opacity:.35}
-.hero .k{font-size:14px;letter-spacing:.02em;color:var(--gold2)}
-.hero .big{font:clamp(56px,16vw,76px)/1 "Tiro Devanagari Hindi",serif;background:linear-gradient(180deg,#fff1cf,#d9a441);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 2px}
-.hero .nm{font:22px "Tiro Devanagari Hindi",serif}.hero .dt{opacity:.85;font-size:15px}
-.hero .next{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:#ffffff1c;border:1px solid #f3d38a55;border-radius:99px;padding:6px 12px;font-size:14px}
-.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;scrollbar-width:none}
-.tk{flex:none;scroll-snap-align:start;width:132px;border-radius:18px;padding:12px;color:#fff;position:relative;box-shadow:var(--sh);text-align:start;border:0;font:inherit;cursor:pointer}
-.tk .d{font-size:13px;opacity:.9}.tk .n{font:20px/1.1 "Tiro Devanagari Hindi",serif;margin:2px 0 8px}.tk .p{font-size:13px;background:#ffffff2e;border-radius:99px;padding:1px 8px;display:inline-block}
-.tk::after{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;border-radius:50%;background:var(--app);transform:translateY(-50%)}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px;border:1px solid var(--line)}
-.stat{display:flex;gap:12px;align-items:center}.stat .v{font-weight:700;font-size:18px;line-height:1.1;white-space:nowrap}.stat .l{font-size:13px;color:var(--mute);line-height:1.2}
-.ring{width:48px;height:48px;flex:none}.ring circle{fill:none;stroke-width:5}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
-.ring.ok .fg{stroke:var(--ok)}.ring.bad .fg{stroke:var(--bad)}
-.list{display:grid;gap:8px}
-.it{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--sh);min-height:60px}
-.it .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px}
-.it .tx{flex:1}.it .tt{font-weight:600;line-height:1.25}.it .ss{font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
-.it .rt{text-align:end;white-space:nowrap;font-weight:700}.it .rt small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Hind,Mukta,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.app{max-width:560px;margin:auto;min-height:100vh;background:var(--app);padding-bottom:110px;position:relative}
+.disp,h2{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+button,input,select,textarea{font-family:inherit}
+
+/* top bar */
+.bar-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:color-mix(in srgb,var(--app) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.mono{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--m);color:var(--gold2);font:15px "Tiro Devanagari Hindi",serif;flex:none}
+.bar-top .t{flex:1;line-height:1.15}.bar-top .t b{display:block;font:17px "Tiro Devanagari Hindi",serif}.bar-top .t small{color:var(--mute);font-size:13px}
+.icon-btn{width:40px;height:40px;min-height:40px!important;padding:0!important;border-radius:50%!important;border:0!important;background:transparent!important;color:var(--ink)!important;display:grid!important;place-items:center}
+.icon-btn:active{background:var(--chip)!important}.icon-btn svg{width:22px;height:22px}
+
+/* page */
+.wrap{padding:8px 16px 16px}
+h2{font-size:34px;margin:10px 0 4px;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:600;color:var(--mute);margin:26px 4px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h3 .btn,h3 button{color:var(--m2)}
+.sub{color:var(--mute);font-size:15px;margin:0 0 12px;line-height:1.45}
+.tag{font-size:13px;color:var(--mute);line-height:1.4}
+a{color:var(--m2)}
+
+/* hero with the mala */
+.hero{position:relative;margin:4px 16px 0;border-radius:28px;padding:22px 20px 18px;color:#fff4e8;background:radial-gradient(130% 100% at 100% 0,#a3203f 0,#7a0e2a 46%,#4b0718 100%);overflow:hidden;box-shadow:var(--lift)}
+.hero svg.md{position:absolute;right:-64px;top:-64px;width:230px;height:230px;opacity:.28;pointer-events:none}
+.hero .k{font-size:14px;color:var(--gold2)}
+.hero .big{font:clamp(64px,19vw,88px)/.95 "Tiro Devanagari Hindi",serif;margin:4px 0 6px;background:linear-gradient(180deg,#fff3d6 10%,#e9a50b 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .nm{font:24px/1.15 "Tiro Devanagari Hindi",serif}.hero .dt{opacity:.82;font-size:15px}
+.mala{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin:22px -6px 4px;text-decoration:none;color:inherit}
+.mala::before{content:"";position:absolute;left:8%;right:8%;top:11px;height:2px;background:linear-gradient(90deg,#f6d27a55,#f6d27a,#f6d27a55);border-radius:2px}
+.bead{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.15;color:#ffe9d9}
+.bead i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #4b0718,0 0 0 4px #f6d27a88;display:block}
+.bead.past i{opacity:.45}.bead.next i{box-shadow:0 0 0 3px #4b0718,0 0 0 5px #f6d27a;transform:scale(1.18)}
+.bead.next b{color:#fff}.bead small{opacity:.7;font-size:11px}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:16px;border-radius:16px;overflow:hidden;background:#ffffff22}
+.money div{background:#3a0613a6;padding:9px 11px}.money small{display:block;font-size:12px;opacity:.78}.money b{font-size:16px;font-weight:600;white-space:nowrap}
+
+/* grouped lists */
+.list{display:block;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.list>*+*{border-top:1px solid var(--line)}
+.it{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:transparent;border:0;border-radius:0;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;min-height:60px;text-decoration:none}
+a.it{display:block}
+.it:active{background:var(--card2)}
+.it .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:600;color:#fff;flex:none;font-size:14px}
+.it .tx{flex:1}.it .tt{font-weight:500;line-height:1.3}.it .ss{font-size:13px;color:var(--mute);line-height:1.35;margin-top:1px}
+.it .rt{text-align:end;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.it .rt small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.list>.empty{border:0;border-radius:0;background:transparent}
+.list>button.ghost{width:100%;border:0;border-radius:0;justify-content:flex-start;padding:12px 14px;color:var(--m2);font-weight:500;background:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--chip);color:var(--ink);white-space:nowrap;font-weight:500}
-.chip.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.chip.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.chip.au{background:color-mix(in srgb,var(--gold) 22%,transparent);color:light-dark(#7a5410,#f3d38a)}
-.seg{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none;position:sticky;top:59px;z-index:4;background:var(--app)}
-.seg a{flex:none;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
-.seg a[aria-current]{background:var(--m);color:#fff}
-.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px;display:flex}.pbar i{display:block;height:100%;background:var(--gold)}.pbar i.ok{background:var(--ok)}.pbar i.m{background:var(--m2)}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:6;padding:6px 4px 10px}
-.nav a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600;padding:4px 0;min-height:48px}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--chip);color:var(--ink);white-space:nowrap;font-weight:500;line-height:1.6}
+.chip.ok{background:var(--oktint);color:var(--ok)}.chip.bad{background:var(--badtint);color:var(--bad)}.chip.au{background:light-dark(#fdf1d4,#3a2b0c);color:light-dark(#8a5a00,#f6d27a)}
+
+/* cards & figures */
+.card{background:var(--card);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden}
+.kv .card{border-radius:0;box-shadow:none}.kv .card small{color:var(--mute);font-size:13px;display:block}.kv .card b{font:24px/1.2 "Tiro Devanagari Hindi",serif;white-space:nowrap}
+.stat{display:flex;gap:12px;align-items:center}.stat .v{font:20px/1.15 "Tiro Devanagari Hindi",serif;white-space:nowrap}.stat .l{font-size:13px;color:var(--mute);line-height:1.25}
+.ring{width:44px;height:44px;flex:none}.ring circle{fill:none;stroke-width:5}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring.ok .fg{stroke:var(--ok)}.ring.bad .fg{stroke:var(--bad)}
+.pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px;display:flex}.pbar i{display:block;height:100%;background:var(--gold)}.pbar i.ok{background:var(--ok)}.pbar i.m{background:var(--m2)}
+.ready .it{cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.ready .it .pbar{grid-column:1/-1;margin-top:6px}
+
+/* segmented control */
+.seg{display:flex;gap:4px;overflow-x:auto;margin:6px 16px 0;padding:4px;scrollbar-width:none;position:sticky;top:60px;z-index:4;background:color-mix(in srgb,var(--chip) 92%,transparent);backdrop-filter:blur(12px);border-radius:14px}
+.seg a{flex:1 0 auto;text-align:center;text-decoration:none;color:var(--mute);border-radius:10px;padding:7px 12px;font-weight:500;font-size:14px;min-height:36px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.seg a[aria-current]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #24101622}
+
+/* bottom bar + add button */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-top:1px solid var(--line);z-index:6;padding:6px 4px max(10px,env(safe-area-inset-bottom))}
+.nav a{display:grid;justify-items:center;gap:1px;text-decoration:none;color:var(--faint);font-size:11.5px;font-weight:500;padding:4px 0;min-height:48px}
 .nav a svg{width:24px;height:24px}.nav a[aria-current]{color:var(--m2)}
-.nav a[aria-current] svg{filter:drop-shadow(0 2px 6px #6e0f2640)}
-.fab{position:fixed;bottom:84px;right:max(16px,calc(50% - 264px));width:58px;height:58px;border-radius:20px;border:0;background:linear-gradient(160deg,#8d1734,#5a0a1f);color:#fff;box-shadow:0 10px 24px #6e0f2655;z-index:6;display:grid;place-items:center;cursor:pointer}
-.fab svg{width:26px;height:26px}
-button,.btn{font:inherit;font-weight:600;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;justify-content:center}
+.fab{position:fixed;bottom:86px;right:max(16px,calc(50% - 264px));height:56px;min-width:56px;padding:0 20px 0 16px;border-radius:28px;border:0;background:var(--m);color:#fff;box-shadow:0 12px 28px #7a0e2a55,0 2px 6px #7a0e2a33;z-index:6;display:flex;align-items:center;gap:8px;cursor:pointer;font:600 16px Hind,sans-serif}
+.fab svg{width:24px;height:24px}.fab:active{transform:scale(.96)}
+
+/* controls */
+button,.btn{font:500 15px Hind,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;justify-content:center}
 .btn svg,button svg{width:18px;height:18px}
+button:active,.btn:active{transform:scale(.98)}
 .pri{background:var(--m)!important;color:#fff!important;border-color:var(--m)!important}
-.ghost{background:transparent}.sm{min-height:36px;padding:5px 10px;font-size:14px}
+.ghost{background:transparent}.sm{min-height:34px;padding:4px 11px;font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.empty{text-align:center;color:var(--mute);padding:26px 16px;border:1.5px dashed var(--line);border-radius:18px}
-.day{border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--sh);border:1px solid var(--line);margin-bottom:14px}
-.day .hd{padding:14px 16px;color:#fff;display:flex;justify-content:space-between;align-items:end}
-.day .hd b{font:24px/1 "Tiro Devanagari Hindi",serif;display:block}.day .hd small{opacity:.9}
-.day .ml{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;text-align:start;cursor:pointer;border-radius:0;min-height:54px}
-.day .ml .q{margin-left:auto;font-weight:700;font-size:18px}.day .nt{padding:0 16px 12px;font-size:14px;color:var(--mute)}
-.money{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.money div{background:#ffffff14;border-radius:14px;padding:8px 10px}.money small{display:block;font-size:12px;opacity:.85}.money b{font-size:16px;white-space:nowrap}
-.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.kv .card small{color:var(--mute);font-size:13px;display:block}.kv .card b{font-size:20px;white-space:nowrap}
-.srch{width:100%;margin-top:4px}
-input,select,textarea{font:16px Mukta,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+.empty{text-align:center;color:var(--mute);padding:22px 18px;border:1.5px dashed var(--line);border-radius:var(--r);font-size:15px}
+input,select,textarea{font:16px Hind,sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--m2);outline:0;box-shadow:0 0 0 3px light-dark(#7a0e2a1f,#ef8aa233)}
 textarea{min-height:90px}
-dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-height:92vh;border-radius:24px 24px 0 0;background:var(--app);color:var(--ink);box-shadow:0 -10px 40px #0005}
-dialog::backdrop{background:#1a050b99;backdrop-filter:blur(2px)}
-@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
-.sheet{padding:10px 18px 20px;display:grid;gap:12px;max-height:92vh;overflow:auto}
-.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 2px}
-.sheet h4{font:24px "Tiro Devanagari Hindi",serif;margin:0}
-.sheet label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--mute)}
+.srch{width:100%;margin-top:4px}
+
+/* days */
+.day{border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--sh);margin-bottom:14px}
+.day .hd{padding:14px 16px;color:#fff;display:flex;justify-content:space-between;align-items:end}
+.day .hd b{font:24px/1.05 "Tiro Devanagari Hindi",serif;display:block}.day .hd small{opacity:.88}
+.day .ml{display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-top:1px solid var(--line);width:100%;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer;border-radius:0;min-height:56px}
+.day .ml .q{margin-left:auto;font:22px "Tiro Devanagari Hindi",serif;font-variant-numeric:tabular-nums}.day .nt{padding:0 16px 12px;font-size:14px;color:var(--mute)}
+
+/* sheets */
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-height:92vh;border-radius:26px 26px 0 0;background:var(--app);color:var(--ink);box-shadow:0 -10px 40px #0006}
+dialog::backdrop{background:#1a050bb3;backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .24s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60px);opacity:.3}}}
+.sheet{padding:8px 18px 20px;display:grid;gap:12px;max-height:92vh;overflow:auto}
+.grab{width:38px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 4px}
+.sheet h4{font:26px "Tiro Devanagari Hindi",serif;margin:0}
+.sheet label{display:grid;gap:5px;font-weight:500;font-size:14px;color:var(--mute)}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}.pills label{display:flex;align-items:center;gap:6px;background:var(--chip);border-radius:99px;padding:6px 12px;color:var(--ink);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills label{display:flex;align-items:center;gap:6px;background:var(--chip);border-radius:99px;padding:7px 13px;color:var(--ink);font-weight:500}
 .pills input{width:auto;min-height:0;accent-color:var(--m)}
-.acts{display:flex;gap:8px;position:sticky;bottom:-20px;background:var(--app);padding:10px 0 4px}.acts>*{flex:1}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--app);padding:10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:9;max-width:92vw}
-#toast button{min-height:32px;padding:2px 10px}
-.msg{margin:12px 16px 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 16%,transparent);font-size:14px}
-.items{width:100%;border-collapse:collapse;font-size:15px}.items td{padding:8px 4px;border-bottom:1px solid var(--line)}.items td.n{text-align:end;white-space:nowrap}.items tfoot td{font-weight:700;border:0}
-.files{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.files a{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--chip);color:var(--ink);text-decoration:none;font-size:12px;padding:6px;position:relative}.files img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.back{display:inline-flex;align-items:center;gap:4px;color:var(--m2);text-decoration:none;font-weight:600;min-height:44px}
-.vhead{margin:16px;border-radius:22px;padding:18px;color:#fff;background:linear-gradient(150deg,#7d1430,#4a0918)}
-.vhead .disp{font-size:28px}.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:var(--card)}.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.ck svg{width:16px;height:16px}
-.tag{font-size:12px;color:var(--mute)}
-.lock{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 80% at 80% 0,#9d1f3d,#6e0f26 45%,#3a0713);color:#fff3e6;display:grid;place-items:center;padding:24px;overflow:auto}
+.acts{display:flex;gap:8px;position:sticky;bottom:-20px;background:var(--app);padding:10px 0 max(6px,env(safe-area-inset-bottom))}.acts>*{flex:1}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qa button{flex-direction:column;gap:8px;min-height:96px;border-radius:18px;background:var(--card);border:0;box-shadow:var(--sh);font-size:14px;line-height:1.2;text-align:center}
+.qa button span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px}
+.qa button.first{outline:2px solid var(--m2);outline-offset:-2px}
+.sr{display:grid;gap:14px}.sr h5{margin:0 4px 6px;font-size:13px;font-weight:600;color:var(--mute)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:var(--app);padding:11px 16px;border-radius:16px;display:none;gap:14px;align-items:center;z-index:30;max-width:92vw;font-size:15px;box-shadow:0 10px 30px #0004}
+#toast button{min-height:30px;padding:2px 10px;background:transparent;color:var(--gold2);border-color:#ffffff33}
+.msg{margin:12px 16px 0;padding:10px 14px;border-radius:14px;background:light-dark(#fdf1d4,#3a2b0c);font-size:14px}
+
+/* vendor & design detail */
+.items{width:100%;border-collapse:collapse;font-size:15px}.items td{padding:9px 4px;border-bottom:1px solid var(--line)}.items td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}.items tfoot td{font-weight:600;border:0}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.files a{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--chip);color:var(--ink);text-decoration:none;font-size:12px;padding:6px;position:relative}.files img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.files a.missing{opacity:.5}
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--m2);text-decoration:none;font-weight:500;min-height:44px}
+.vhead{margin:4px 16px 12px;border-radius:26px;padding:18px;color:#fff;background:linear-gradient(150deg,#8d1534,#4b0718);box-shadow:var(--lift)}
+.vhead .disp{font-size:30px}
+.ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center;flex:none;background:transparent;padding:0!important;min-height:26px!important}.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.ck svg{width:15px;height:15px}
+
+/* lock & setup */
+.lock{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 80% at 80% 0,#a3203f,#7a0e2a 45%,#3a0613);color:#fff4e8;display:grid;place-items:center;padding:24px;overflow:auto}
 .lock[hidden]{display:none}body.locked .app,body.locked .nav,body.locked .fab{display:none!important}
-.lk{width:min(380px,100%);display:grid;gap:14px;text-align:center}.lk .mono{width:72px;height:72px;font-size:26px;margin:auto}
-.lk h1{font:30px/1.1 "Tiro Devanagari Hindi",serif;margin:4px 0 0}.lk p{margin:0;opacity:.85;font-size:15px}
-.lk input{text-align:center;font-size:22px;letter-spacing:.4em;background:#ffffff14;border:1px solid #f3d38a66;color:#fff;border-radius:14px;min-height:54px}
+.lk{width:min(360px,100%);display:grid;gap:14px;text-align:center}.lk .mono{width:64px;height:64px;font-size:24px;margin:auto;box-shadow:0 0 0 2px #f6d27a88}
+.lk h1{font:30px/1.1 "Tiro Devanagari Hindi",serif;margin:2px 0 0}.lk p{margin:0;opacity:.85;font-size:15px}
+.lk input{text-align:center;font-size:22px;letter-spacing:.4em;background:#ffffff14;border:1px solid #f6d27a66;color:#fff;border-radius:14px;min-height:54px}
 .lk input::placeholder{letter-spacing:normal;color:#ffffff88;font-size:16px}
-.lk label{display:grid;gap:4px;text-align:start;font-size:14px;color:#f3d38a}.lk label input{text-align:start;letter-spacing:normal;font-size:17px}
+.lk label{display:grid;gap:4px;text-align:start;font-size:14px;color:#f6d27a}.lk label input{text-align:start;letter-spacing:normal;font-size:17px}
 .lk .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lk button{min-height:52px;font-size:17px}.lk .pri{background:linear-gradient(180deg,#f3d38a,#d9a441)!important;color:#3a0713!important;border:0!important}
-.lk .ghost{background:transparent;color:#f3d38a;border-color:#f3d38a55}.lk .err{color:#ffb4a8;min-height:20px;font-size:14px}
-.lk .note{font-size:13px;opacity:.8;text-align:start;background:#ffffff10;border-radius:12px;padding:10px 12px}
-.lk .opt{display:flex;flex-direction:row;gap:10px;align-items:center;text-align:start;font-size:15px;color:#fff3e6}.lk .opt input{width:20px;height:20px;min-height:0;accent-color:#d9a441}
+.lk button{min-height:52px;font-size:17px}.lk .pri{background:linear-gradient(180deg,#f6d27a,#e9a50b)!important;color:#3a0613!important;border:0!important}
+.lk .ghost{background:transparent;color:#f6d27a;border-color:#f6d27a55}.lk .err{color:#ffb4a8;min-height:20px;font-size:14px}
+.lk .note{font-size:13px;opacity:.82;text-align:start;background:#ffffff10;border-radius:12px;padding:10px 12px}
+.lk .opt{display:flex;flex-direction:row;gap:10px;align-items:center;text-align:start;font-size:15px;color:#fff4e8}.lk .opt input{width:20px;height:20px;min-height:0;accent-color:#e9a50b}
+.dots{display:flex;justify-content:center;gap:12px;min-height:18px;margin:6px 0 2px}.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #f6d27a;display:block}.dots i.on{background:#f6d27a}
+.dots.shake{animation:shake .32s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-items:center;margin-top:6px}
+.pad button{width:76px;height:76px;border-radius:50%;border:0;background:#ffffff17;color:#fff;font:30px "Tiro Devanagari Hindi",serif;min-height:76px;padding:0}
+.pad button:active{background:#ffffff33}.pad button.fn{background:transparent;font:500 15px Hind,sans-serif;color:#f6d27a}
+.pad button svg{width:26px;height:26px}
+
+/* print */
 #print{display:none}
 @media print{body.printing>*:not(#print){display:none!important}body.printing{background:#fff;padding:0}body.printing #print{display:block}@page{size:A4;margin:0}}
-.pc{width:210mm;min-height:297mm;padding:22mm 20mm;background:#fffaf4;color:#3a1a1e;border:10mm solid #6e0f26;outline:1.2mm solid #d9a441;outline-offset:-14mm;text-align:center;font-family:"Tiro Devanagari Hindi",Georgia,serif;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pk{font-style:italic;color:#6e0f26;font-size:15pt;margin-top:6mm}.pn{font-size:34pt;color:#6e0f26;line-height:1.1}.pd{color:#8a6a40;font-size:12pt}.pl{width:50mm;height:.5mm;background:#d9a441;margin:6mm auto 8mm}
-.ps{margin-bottom:8mm}.ps h5{font:600 13pt Mukta,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6e0f26;margin:0 0 3mm}.pg{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 10mm;font-size:13pt}.pg span:nth-child(odd){text-align:right}.pg span:nth-child(even){text-align:left}
+.pc{width:210mm;min-height:297mm;padding:22mm 20mm;background:#fffaf4;color:#3a1a1e;border:10mm solid #7a0e2a;outline:1.2mm solid #e9a50b;outline-offset:-14mm;text-align:center;font-family:"Tiro Devanagari Hindi",Georgia,serif;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pk{font-style:italic;color:#7a0e2a;font-size:15pt;margin-top:6mm}.pn{font-size:34pt;color:#7a0e2a;line-height:1.1}.pd{color:#8a6a40;font-size:12pt}.pl{width:50mm;height:.5mm;background:#e9a50b;margin:6mm auto 8mm}
+.ps{margin-bottom:8mm}.ps h5{font:600 13pt Hind,sans-serif;color:#7a0e2a;margin:0 0 3mm}.pg{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 10mm;font-size:13pt}.pg span:nth-child(odd){text-align:right}.pg span:nth-child(even){text-align:left}
 .pf{font-style:italic;color:#8a6a40;margin-top:10mm}
-.files a.missing{opacity:.5}
-@media(min-width:600px){body{padding:20px 0}.app{border-radius:28px;overflow:clip;box-shadow:0 20px 60px #2b111826;min-height:calc(100vh - 40px)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:600px){body{padding:24px 0}.app{border-radius:32px;overflow:clip;box-shadow:0 24px 70px #24101630;min-height:calc(100vh - 48px)}}
 </style>
 </head>
 <body>
 <div class="app">
- <header class="bar-top"><div class="mono" id="mono">♥</div><div class="t"><b id="names">Wedding Planner</b><small id="cdTop"></small></div><button class="ghost sm" id="lockBtn" aria-label="Lock the planner" title="Lock"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button></header>
+ <header class="bar-top"><div class="mono" id="mono">♥</div><div class="t"><b id="names">Wedding Planner</b><small id="cdTop"></small></div><button class="icon-btn" id="searchBtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><button class="icon-btn" id="lockBtn" aria-label="Lock the planner" title="Lock"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button></header>
  <div id="msg"></div>
  <main id="view"><div class="wrap"><p class="sub">Loading your wedding planner…</p></div></main>
 </div>
@@ -183,7 +244,7 @@ const pct=(a,b)=>b>0?Math.max(0,Math.min(100,a/b*100)):0;
 const sum=(a,f)=>a.reduce((t,r)=>t+f(r),0);
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const ring=(p,cls='')=>{const C=2*Math.PI*20;return `<svg class="ring ${cls}" viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}"/></svg>`};
-const initials=s=>String(s||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const initials=s=>String(s||'').replace(/\([^)]*\)/g,' ').split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'•';
 
 /* ================= schemas (same keys as v1 so saved data keeps working) ================= */
 const S={
@@ -252,27 +313,29 @@ const segs=(tab,list,cur)=>`<nav class="seg">${list.map(([k,l])=>`<a href="#${ta
 const V={};
 V.home=()=>{
  const m=money(),c=cfg(),G=DATA.guests,T=DATA.tasks,st=seats();
- const wd=wd0()?dd(wd0()):NaN;const nxt=DAYS.find(d=>d.date&&dd(pd(d.date))>=0);
+ const W=wd0(),wd=W?dd(W):NaN;const nxt=DAYS.find(d=>d.date&&dd(pd(d.date))>=0);
  const tasks=T.filter(t=>!t.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).slice(0,4);
- const peak=k=>Math.max(0,...DATA.meals.filter(x=>x.day===k).map(x=>num(x.people)));
  const petals=Array.from({length:16},(_,i)=>`<ellipse cx="125" cy="55" rx="14" ry="44" transform="rotate(${i*22.5} 125 125)"/>`).join('');
- return `<section class="hero"><svg class="md" viewBox="0 0 250 250" fill="none" stroke="#f3d38a" stroke-width="1.2">${petals}<circle cx="125" cy="125" r="30"/><circle cx="125" cy="125" r="100"/><circle cx="125" cy="125" r="118" stroke-dasharray="2 6"/></svg>
-  <div class="k">${isNaN(wd)?'Set the wedding date':wd>0?'Days to the wedding':wd===0?'The big day':'Married'}</div><div class="big">${isNaN(wd)?'♥':wd>0?wd:wd===0?'Today':'♥'}</div>
-  <div class="nm">${esc(couple())}</div><div class="dt">${esc(longDate(cfg().wedding))}</div>
-  ${nxt?`<div class="next">Next: <b>${esc(nxt.name)}</b> · ${esc(fd(nxt.date))}</div>`:''}
-  <div class="money"><div><small>Available</small><b>${inrS(m.funds)}</b></div><div><small>Planned spend</small><b>${inrS(m.plan)}</b></div><div><small>${m.gap>=0?'Surplus':'Short by'}</small><b>${inrS(Math.abs(m.gap))}</b></div></div></section>
- <div class="strip">${DAYS.map(d=>`<a class="tk" href="#plan" style="background:linear-gradient(160deg,${d.c},color-mix(in srgb,${d.c} 70%,#000));text-decoration:none"><div class="d">${esc(pd(d.date).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}))}</div><div class="n">${esc(d.name)}</div><span class="p">${peak(d.k)?peak(d.k)+' people':'Plan meals'}</span></a>`).join('')}</div>
- <div class="wrap"><div class="g2">
-  ${stat(pct(st,c.tilakPeople),`${st}/${c.tilakPeople}`,'Tilak seats',st>=c.tilakPeople?'ok':'')}
-  ${stat(pct(G.filter(given).length,G.length),`${G.filter(given).length}/${G.length}`,'Cards given','ok')}
-  ${stat(pct(m.paid,m.plan),inrS(m.paid),'Paid of '+inrS(m.plan),'')}
-  ${stat(pct(m.repaid,m.borrowed),inrS(m.toRepay),'Still to repay',m.toRepay?'bad':'ok')}
- </div>
+ const gv=G.filter(given).length,vend=DATA.vendors.filter(v=>v.status!=='Dropped'),vd=sum(vend,vDeal),vp=sum(vend,vPaid);
+ const ready=[
+  ['#plan-tilak','Tilak seats',`${st} of ${c.tilakPeople}`,pct(st,c.tilakPeople),st>=c.tilakPeople?'ok':''],
+  ['#guests-cards','Cards given',G.length?`${gv} of ${G.length} families`:'Add your guest list',pct(gv,G.length),'ok'],
+  ['#vendors','Vendors paid',vd?`${inrS(vp)} of ${inrS(vd)}`:'Add vendors and their quotes',pct(vp,vd),'ok'],
+  ['#money','Loans repaid',m.borrowed?`${inrS(m.repaid)} of ${inrS(m.borrowed)}`:'No loans recorded',pct(m.repaid,m.borrowed),'ok'],
+  ['#plan-tasks','Tasks done',`${T.filter(t=>t.done).length} of ${T.length}`,pct(T.filter(t=>t.done).length,T.length),'ok']];
+ return `<section class="hero"><svg class="md" viewBox="0 0 250 250" fill="none" stroke="#f6d27a" stroke-width="1.2">${petals}<circle cx="125" cy="125" r="30"/><circle cx="125" cy="125" r="100"/><circle cx="125" cy="125" r="118" stroke-dasharray="2 6"/></svg>
+  <div class="k">${isNaN(wd)?'Add the wedding date in Wedding details':wd>1?'days to go':wd===1?'day to go':wd===0?'The wedding is today':'Married'}</div><div class="big">${isNaN(wd)||wd<0?'♥':wd===0?'आज':wd}</div>
+  <div class="nm">${esc(couple())}</div><div class="dt">${esc(longDate(c.wedding))}</div>
+  <a class="mala" href="#plan" aria-label="Open the day plan">${DAYS.map(d=>{const n=d.date?dd(pd(d.date)):NaN;const cls=n<0?'past':nxt&&d.k===nxt.k?'next':'';return `<span class="bead ${cls}" style="--c:${d.k==='d8'?'#e9a50b':d.c}"><i></i><b>${esc(d.name.replace('Sweets making','Sweets').replace('Rest day','Rest'))}</b><small>${d.date?esc(pd(d.date).getDate()):''}</small></span>`}).join('')}</a>
+  <div class="money"><div><small>Available</small><b>${inrS(m.funds)}</b></div><div><small>Planned</small><b>${inrS(m.plan)}</b></div><div><small>${m.gap>=0?'Surplus':'Short by'}</small><b>${inrS(Math.abs(m.gap))}</b></div></div></section>
+ <div class="wrap">
  <h3>Up next <a class="btn ghost sm" href="#plan-tasks">All tasks</a></h3>
- <div class="list">${tasks.length?tasks.map(taskRow).join(''):empty('Nothing pending — enjoy the moment.')}</div>
- <h3>Quick links</h3>
- <div class="g2">${[['#plan-menu','Wedding menu',DATA.menu.length+' dishes'],['#vendors','Vendors',DATA.vendors.length+' added'],['#plan-tilak','Tilak cars',st+' seats'],['#guests-cards','Cards',G.length+' families'],['#plan-sweets','Sweets',DATA.sweets.length+' kinds'],['#money','Money',inrS(m.funds)+' in']].map(([h,t,s])=>`<a class="card" href="${h}" style="text-decoration:none;color:inherit"><b>${t}</b><div class="tag">${esc(s)}</div></a>`).join('')}</div>
- <h3>Sync &amp; backup</h3><div class="card"><div class="tag" style="margin-bottom:10px">Everything is saved on this device only, locked with your PIN. To move it to your other phone or computer: <b>Send backup</b> here, then <b>Import</b> it there. Importing merges — the newest edit of each item wins, nothing is lost.</div><div class="row"><button class="pri" data-x="share-backup">${I.wa} Send backup</button><button data-x="backup">${I.dl} Save file</button><button data-x="restore">${I.up} Import</button></div><div class="row" style="margin-top:8px"><button data-ed="settings" data-id="main">Wedding details</button><button data-x="pin">Change PIN</button></div>${deferredInstall?`<div class="row" style="margin-top:8px"><button data-x="install">${I.plus} Install as app</button></div>`:(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone?'<div class="tag" style="margin-top:10px">On iPhone: tap Share → <b>Add to Home Screen</b> to install.</div>':'')}</div></div>`;
+ <div class="list">${tasks.length?tasks.map(taskRow).join(''):empty('Nothing pending. Tap Add to plan the next thing.')}</div>
+ <h3>Where things stand</h3>
+ <div class="list ready">${ready.map(([h,t,s2,p,cls])=>`<a class="it" href="${h}"><span class="tt">${t}</span><span class="tag">${esc(s2)}</span><div class="pbar"><i class="${cls}" style="width:${p}%"></i></div></a>`).join('')}</div>
+ <h3>Go to</h3>
+ <div class="list">${[['#plan-menu','Wedding menu',DATA.menu.length+' dishes','#8a1c3a','M'],['#plan-sweets','Sweets',DATA.sweets.length+' kinds','#9a5b13','S'],['#guests-cards','Invitations & cards',G.length+' families','#a33f6b','C'],['#money-spend','Spending',inrS(m.plan)+' planned','#5b3a8c','₹']].map(([h,t,s2,col,ic])=>item({t,s:esc(s2),av:ic,avc:col,act:`data-go="${h}"`})).join('')}</div>
+ <h3>Sync &amp; backup</h3><div class="card"><div class="tag" style="margin-bottom:12px">Saved only on this device, locked with your PIN. To use it on another phone or computer, send a backup here and import it there. Importing merges, and the newest edit wins.</div><div class="row"><button class="pri" data-x="share-backup">${I.wa} Send backup</button><button data-x="restore">${I.up} Import</button></div><div class="row" style="margin-top:8px"><button data-x="backup">${I.dl} Save file</button><button data-ed="settings" data-id="main">Wedding details</button><button data-x="pin">Change PIN</button></div>${deferredInstall?`<div class="row" style="margin-top:8px"><button data-x="install">${I.plus} Install as app</button></div>`:(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone?'<div class="tag" style="margin-top:12px">On iPhone: tap Share, then Add to Home Screen, to install.</div>':'')}</div></div>`;
 };
 const taskRow=t=>{const late=t.due&&!t.done&&dd(pd(t.due))<0;return `<div class="it" style="cursor:default"><button class="ck ${t.done?'on':''}" data-tog="${esc(t.id)}" aria-label="Mark done" style="min-height:26px;padding:0">${t.done?I.check:''}</button><span class="tx" data-ed="tasks" data-id="${esc(t.id)}" style="cursor:pointer"><div class="tt" style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.task)}</div><div class="chips">${chip(t.area)}${t.due?chip(fd(t.due),late?'bad':''):''}${t.who?chip(t.who):''}</div></span></div>`};
 
@@ -388,7 +451,7 @@ function render(){clearTimeout(raf);raf=setTimeout(()=>{if(!KEY)return;
  document.getElementById('nav').innerHTML=[['home','Home','home'],['plan','Plan','plan'],['vendors','Vendors','shop'],['guests','Guests','users'],['money','Money','wallet']].map(([k,l,ic])=>`<a href="#${k}" ${(k===t||(k==='vendors'&&t==='v')||(k==='guests'&&t==='d'))?'aria-current="page"':''}>${I[ic]}${l}</a>`).join('');
  document.getElementById('msg').innerHTML='';
  v.innerHTML=t==='v'?V.vendor(s):t==='d'?V.design(s):V[t](s);
- const f=fabFor();const fb=document.getElementById('fab');fb.innerHTML=I.plus;fb.style.display=f?'grid':'none';fb.setAttribute('aria-label',f?'Add '+S[f[0]].one:'Add');
+ const fb=document.getElementById('fab');if(!fb.dataset.ready){fb.innerHTML=I.plus+'<span>Add</span>';fb.dataset.ready=1}fb.setAttribute('aria-label','Add something');
  hydrateFiles();if(filt.focus){const q=document.getElementById('q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}filt.focus=false}})}
 function go(){const h=location.hash.slice(1);const i=h.indexOf('-');const t=i<0?h:h.slice(0,i),s=i<0?'':h.slice(i+1);route=['home','plan','vendors','guests','money','v','d'].includes(t)?[t,s]:['home',''];render();scrollTo(0,0)}
 addEventListener('hashchange',go);
@@ -466,9 +529,11 @@ function toast(t,undo){const el=document.getElementById('toast');clearTimeout(to
 /* ================= events ================= */
 let upVendor=null,upDesign=null;
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-dshare],[data-dsave],[data-ddel],[data-delfile],[data-add],[data-ed],[data-tog],[data-sub],[data-x],[data-sv],[data-g],[data-give]');if(!t)return;
+ const t=e.target.closest('[data-go],[data-q],[data-dshare],[data-dsave],[data-ddel],[data-delfile],[data-add],[data-ed],[data-tog],[data-sub],[data-x],[data-sv],[data-g],[data-give]');if(!t)return;
  if(t.tagName==='A')e.preventDefault();
  const d=t.dataset;
+ if(d.go){if(dlg.open)dlg.close();location.hash=d.go.slice(1);return}
+ if(d.q){quickPick(d.q,d.v);return}
  if(d.dshare!=null||d.dsave!=null||d.ddel!=null){designFile(d);return}
  if(d.x==='dupload'){const f=FMT.find(x=>x.k===d.k);upDesign=d.k;const fi=document.getElementById('fileIn');fi.accept=f.acc;fi.click();return}
  if(d.x==='ecard-jpg'){ecard('jpg');return}
@@ -484,7 +549,7 @@ document.addEventListener('click',e=>{
  if(d.delfile!=null){e.preventDefault();e.stopPropagation();const v=DATA.vendors.find(x=>x.id===d.v);if(!v)return;const files=[...(v.files||[])];const [f]=files.splice(+d.delfile,1);const old={...v};put('vendors',v.id,{...v,files});toast('Removed '+(f&&f.name||'file'),()=>put('vendors',old.id,old));setTimeout(()=>{if(f&&!DATA.vendors.some(x=>(x.files||[]).some(y=>y.id===f.id)))fileStore.del(f.id).catch(()=>{})},6000);return}
  if(d.x==='restore'){document.getElementById('restoreIn').click();return}
  if(d.add!=null){let pre={};try{pre=JSON.parse(d.pre||'{}')}catch(_){}openEd(d.add,null,pre)}
- else if(d.ed){e.stopPropagation();openEd(d.ed,d.id)}
+ else if(d.ed){e.stopPropagation();if(dlg.open)dlg.close();openEd(d.ed,d.id)}
  else if(d.tog){const r=DATA.tasks.find(x=>x.id===d.tog);if(r)put('tasks',r.id,{...r,done:!r.done})}
  else if(d.sub)openSub(d.sub,d.v,d.i);
  else if(d.sv!=null){filt.sv=d.sv;render()}
@@ -496,8 +561,9 @@ document.addEventListener('click',e=>{
   if(d.x==='items-csv'&&v)save((v.name||'vendor').replace(/[^\w ]+/g,'')+' list.csv',vItemsCsv(v));
   if(d.x==='items-copy'&&v)copy(v.name+'\n'+(v.items||[]).map(x=>`• ${x.n}${x.q?' — '+x.q+' '+(x.u||''):''}${x.r?' @ ₹'+x.r:''}`).join('\n'));
   if(d.x==='upload'&&v){upVendor=v.id;upDesign=null;const fi=document.getElementById('fileIn');fi.accept='image/*,application/pdf,text/csv,text/plain';fi.click()}}});
-document.getElementById('fab').addEventListener('click',()=>{const f=fabFor();if(!f)return;if(f[0]==='pay')openSub('pay',route[1]);else openEd(f[0],null,f[1])});
-document.addEventListener('input',e=>{if(e.target.id==='q'){filt.q=e.target.value;document.getElementById('glist').innerHTML=guestList()}});
+document.getElementById('fab').addEventListener('click',openQuick);
+document.getElementById('searchBtn').addEventListener('click',openSearch);
+document.addEventListener('input',e=>{if(e.target.id==='sq'){document.getElementById('sr').innerHTML=searchResults(e.target.value);return}if(e.target.id==='q'){filt.q=e.target.value;document.getElementById('glist').innerHTML=guestList()}});
 document.getElementById('fileIn').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';
  if(upDesign){const k=upDesign;upDesign=null;const added=[];for(const f of fs){if(f.size>80e6){toast(f.name+' is over 80 MB');continue}const id=uid('fi');try{await fileStore.put(id,f);added.push({id,name:f.name,type:f.type})}catch(_){toast('Couldn’t save '+f.name+' — storage may be full')}}
   if(added.length)addDesignFiles(k,added);return}
@@ -515,6 +581,26 @@ function starter(){
  const O=n=>addD(cfg().wedding,n);const tk=[['Write down money in hand and who will lend','Money',O(-113)],['Make the guest list (families, village, phone)','Guests',O(-97)],['Choose card design and wording','Cards',O(-82)],['Check card proof: names, dates, spellings','Cards',O(-68)],['Print cards','Cards',O(-54)],['Book vehicles for Tilak (150 people)','Tilak',O(-38)],['Book halwai for dry sweets','Sweets',O(-38)],['Book caterer for the wedding menu','Food',O(-38)],['Give out all cards','Cards',O(-28)],['Arrange cook for home meals 4–7 May','Food',O(-23)],['Order ice cream (Sudha or Rolex, about 50 kg)','Food',O(-7)],['Make dry sweets','Sweets',O(-5)],['Confirm every Tilak vehicle and driver','Tilak',O(-5)],['Pack sweets for family and the groom’s house','Sweets',O(1)]];
  DATA.tasks=tk.map(([task,area,due],i)=>({id:'t'+String(i+1).padStart(2,'0'),task,area,due,who:'',done:false,notes:''}));
  saveLocal()}
+
+/* ================= quick add & search ================= */
+const QA=[['guests','Guest','#8a1c3a','G'],['pay','Vendor payment','#3c6e2f','₹'],['funds','Money in or loan','#7a0e2a','+'],['budget','Expense','#5b3a8c','−'],['tasks','Task','#b0770a','✓'],['vendors','Vendor','#1f5f8b','V'],['menu','Dish','#9a5b13','D'],['meals','Meal headcount','#c2361b','M'],['vehicles','Tilak vehicle','#6d5a63','T']];
+const QPRE={guests:{card:'Not given',events:['Wedding'],people:2},funds:{kind:'Borrowed',got:iso(today()),months:2},budget:{cat:'Other'},tasks:{area:'Other'},vendors:{status:'Enquiry'},menu:{section:'Main course',status:'Planned'},meals:{day:'d4'},vehicles:{status:'Asked',seats:7,qty:1}};
+function openQuick(){const f=fabFor();const first=route[0]==='v'?'pay':f?f[0]:'';const list=[...QA].sort((a,b)=>(b[0]===first)-(a[0]===first));
+ cur=null;frm.innerHTML=`<div class="grab"></div><h4>What do you want to add?</h4><div class="qa">${list.map(([k,l,c2,ic])=>`<button type="button" data-q="${k}" class="${k===first?'first':''}"><span style="background:${c2}">${ic}</span>${l}</button>`).join('')}</div><div class="acts"><button type="button" id="cancel">Close</button></div>`;dlg.showModal()}
+function quickPick(k,v){
+ if(k==='pay'){if(v){dlg.close();openSub('pay',v);return}if(route[0]==='v'){dlg.close();openSub('pay',route[1]);return}
+  const V=DATA.vendors.filter(x=>x.status!=='Dropped');if(!V.length){dlg.close();toast('Add a vendor first');openEd('vendors',null,QPRE.vendors);return}
+  frm.innerHTML=`<div class="grab"></div><h4>Pay which vendor?</h4><div class="list">${V.map(x=>item({t:x.name,s:esc(x.service||''),r:vDeal(x)?inr(vDeal(x)-vPaid(x)):'',rs:vDeal(x)?'to pay':'',av:initials(x.name),avc:SERV[x.service]||'#6d5a63',act:`type="button" data-q="pay" data-v="${esc(x.id)}"`})).join('')}</div><div class="acts"><button type="button" id="cancel">Close</button></div>`;return}
+ dlg.close();openEd(k,null,{...(QPRE[k]||{})})}
+function openSearch(){cur=null;frm.innerHTML=`<div class="grab"></div><h4>Search</h4><input id="sq" type="search" placeholder="Name, village, phone, vendor, task" autocomplete="off"><div class="sr" id="sr"><p class="tag">Search guests, vendors, tasks, dishes and money in one place.</p></div><div class="acts"><button type="button" id="cancel">Close</button></div>`;dlg.showModal();setTimeout(()=>document.getElementById('sq').focus(),60)}
+function searchResults(q){q=q.trim().toLowerCase();if(q.length<2)return '<p class="tag">Type at least two letters.</p>';
+ const hit=(r,ks)=>ks.some(k=>String(r[k]||'').toLowerCase().includes(q));
+ const groups=[['Guests',DATA.guests.filter(r=>hit(r,['name','place','phone','by','notes'])).map(g=>item({t:g.name,s:esc([g.place,g.phone].filter(Boolean).join(', ')),chips:stChip(g.card||'Not given'),av:initials(g.name),avc:'#8a1c3a',act:`type="button" data-ed="guests" data-id="${esc(g.id)}"`}))],
+  ['Vendors',DATA.vendors.filter(r=>hit(r,['name','service','contact','phone','place','notes'])).map(v=>item({t:v.name,s:esc(v.service||''),av:initials(v.name),avc:SERV[v.service]||'#6d5a63',act:`type="button" data-go="#v-${esc(v.id)}"`}))],
+  ['Tasks',DATA.tasks.filter(r=>hit(r,['task','who','notes','area'])).map(t=>item({t:t.task,s:esc([t.area,t.due?fd(t.due):''].filter(Boolean).join(', ')),av:t.done?'✓':'•',avc:t.done?'#3c6e2f':'#b0770a',act:`type="button" data-ed="tasks" data-id="${esc(t.id)}"`}))],
+  ['Menu',DATA.menu.filter(r=>hit(r,['name','vendor','notes'])).map(m=>item({t:m.name,s:esc(m.section||''),av:'D',avc:'#9a5b13',act:`type="button" data-ed="menu" data-id="${esc(m.id)}"`}))],
+  ['Money',DATA.funds.filter(r=>hit(r,['name','notes','phone'])).map(f=>item({t:f.name,s:esc(f.kind||''),r:inr(num(f.amount)),av:'₹',avc:'#7a0e2a',act:`type="button" data-ed="funds" data-id="${esc(f.id)}"`}))]].filter(g=>g[1].length);
+ return groups.length?groups.map(([h,a])=>`<div><h5>${h}</h5><div class="list">${a.slice(0,8).join('')}</div></div>`).join(''):`<p class="tag">Nothing matches “${esc(q)}”.</p>`}
 
 /* ================= invitation designs ================= */
 function addDesignFiles(k,added){const d=DATA.designs.find(x=>x.id===k)||{id:k,status:'Designing'};put('designs',k,{...d,files:[...(d.files||[]),...added]});toast('Saved '+added.length+' file'+(added.length>1?'s':''))}
@@ -573,9 +659,14 @@ const lockEl=document.getElementById('lock');
 function showLock(html){document.body.classList.add('locked');lockEl.hidden=false;lockEl.innerHTML=`<div class="lk">${html}</div>`;const f=lockEl.querySelector('input');if(f)setTimeout(()=>f.focus(),50)}
 function hideLock(){document.body.classList.remove('locked');lockEl.hidden=true;lockEl.innerHTML=''}
 const tries=()=>{try{return JSON.parse(localStorage.getItem(TK)||'{"n":0,"until":0}')}catch(_){return{n:0,until:0}}};
-function unlockScreen(msg=''){showLock(`<div class="mono">♥</div><h1>Wedding Planner</h1><p>Enter your PIN to open.</p>
- <form id="unlockF" class="lk" style="gap:12px"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" maxlength="12" aria-label="PIN"><div class="err" id="lkErr">${esc(msg)}</div><button class="pri" type="submit">Unlock</button></form>
- <button class="ghost" id="forgot" type="button">Forgot PIN?</button>`)}
+function unlockScreen(msg=''){showLock(`<div class="mono">♥</div><h1>Welcome back</h1><p>Enter your PIN</p>
+ <form id="unlockF" class="lk" style="gap:6px"><input id="pin" type="hidden"><div class="dots" id="dots" aria-hidden="true"></div><div class="err" id="lkErr" role="alert">${esc(msg)}</div>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-pk="${n}">${n}</button>`).join('')}<button type="button" class="fn" id="forgot">Forgot?</button><button type="button" data-pk="0">0</button><button type="button" class="fn" data-pk="del" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11v12H9l-6-6z"/><path d="m13 10 4 4m0-4-4 4"/></svg></button></div>
+ <button class="pri" type="submit" style="margin-top:10px">Unlock</button></form>`);drawDots()}
+function drawDots(){const p=document.getElementById('pin'),d=document.getElementById('dots');if(!p||!d)return;const n=p.value.length;d.innerHTML=Array.from({length:Math.max(6,n)},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}
+function padKey(k){const p=document.getElementById('pin');if(!p||!document.getElementById('unlockF'))return;if(k==='del')p.value=p.value.slice(0,-1);else if(p.value.length<12)p.value+=k;drawDots();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}
+lockEl.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b)padKey(b.dataset.pk)});
+document.addEventListener('keydown',e=>{if(!document.getElementById('unlockF')||lockEl.hidden)return;if(/^\d$/.test(e.key)){padKey(e.key);e.preventDefault()}else if(e.key==='Backspace'){padKey('del');e.preventDefault()}else if(e.key==='Enter'){document.getElementById('unlockF').requestSubmit();e.preventDefault()}});
 function setupScreen(hasOld){showLock(`<div class="mono">♥</div><h1>Set up your planner</h1><p>These details stay only on this device, locked with your PIN.</p>
  <form id="setupF" class="lk" style="gap:10px">
  <div class="two"><label>Bride<input name="bride" required autocomplete="off"></label><label>Groom<input name="groom" required autocomplete="off"></label></div>
@@ -590,10 +681,10 @@ function pinPrompt(title){return new Promise(res=>{const prev=lockEl.innerHTML,w
 const askPin=pinPrompt;
 function lockNow(){if(!KEY)return;clearTimeout(saveT);saving=saving.then(writeVault).finally(()=>{KEY=null;COLL.forEach(c=>DATA[c]=[]);DEL={};for(const k in urlCache){URL.revokeObjectURL(urlCache[k]);delete urlCache[k]}dlg.open&&dlg.close();document.getElementById('view').innerHTML='';unlockScreen()})}
 lockEl.addEventListener('submit',async e=>{const f=e.target;
- if(f.id==='unlockF'){e.preventDefault();const t=tries();if(Date.now()<t.until){document.getElementById('lkErr').textContent=`Too many tries. Wait ${Math.ceil((t.until-Date.now())/1000)} s.`;return}
+ if(f.id==='unlockF'){e.preventDefault();const t=tries();if(Date.now()<t.until){document.getElementById('lkErr').textContent=`Too many tries. Try again in ${Math.ceil((t.until-Date.now())/1000)} seconds.`;return}
   const pin=document.getElementById('pin').value.trim();if(!pin)return;document.getElementById('lkErr').textContent='Opening…';
   if(await openVault(pin)){localStorage.removeItem(TK);hideLock();go();return}
-  t.n++;if(t.n>=5)t.until=Date.now()+30000*Math.pow(2,t.n-5);localStorage.setItem(TK,JSON.stringify(t));unlockScreen(t.n>=5?`Wrong PIN. Locked for ${Math.round(30*Math.pow(2,t.n-5))} s.`:'Wrong PIN.')}
+  t.n++;if(t.n>=5)t.until=Date.now()+30000*Math.pow(2,t.n-5);localStorage.setItem(TK,JSON.stringify(t));unlockScreen(t.n>=5?`Wrong PIN. Try again in ${Math.round(30*Math.pow(2,t.n-5))} seconds.`:'That PIN didn’t work. Try again.');const dd2=document.getElementById('dots');if(dd2)dd2.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(_){}}
  if(f.id==='setupF'){e.preventDefault();const v=Object.fromEntries(new FormData(f));const err=document.getElementById('lkErr');
   if(!/^\d{6,12}$/.test(v.p1)){err.textContent='Use 6 to 12 digits for the PIN.';return}if(v.p1!==v.p2){err.textContent='The two PINs don’t match.';return}
   err.textContent='Locking…';SALT=rnd(16);KEY=await deriveKey(v.p1,SALT);

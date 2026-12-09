@@ -1,5 +1,5 @@
 /* Offline support: keeps the app working with no internet once opened. Your data never leaves the device. */
-const CACHE = 'wp-v5';
+const CACHE = 'wp-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
